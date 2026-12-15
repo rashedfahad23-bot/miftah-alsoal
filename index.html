@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>قوة السؤال</title>
-<meta name="claude:search" content="لعبة مسابقات جماعية بين فريقين على طريقة سين جيم، لورشة معلمات رياض الأطفال عن قوة السؤال. منظر مرسوم بسماء وتلال وبالونات أسئلة، ولوحة من ست فقرات ملونة بنقاط ١٠٠ إلى ٤٠٠: المحقق، تخمين الشخصية، قول بس لا تقول، حوّل السؤال، موقف وقيمة، ليش ليش. فيها مؤقت دائري وعداد أسئلة ولوحة نقاط وشاشة فوز.">
+<meta name="claude:search" content="لعبة مسابقات جماعية بين فريقين على طريقة سين جيم، لورشة معلمات رياض الأطفال عن قوة السؤال. منظر مرسوم بسماء وتلال وبالونات أسئلة، ولوحة من ست مسابقات ملونة بنقاط ١٠٠ إلى ٤٠٠: المحقق كونان، من أنا، كلمة السر، بدّلي نبرة السؤال، شنو السالفة، لا تقولين الجواب. بعد كل جواب يظهر المحور وأمثلة أسئلة لطفل الروضة. فيها مؤقت دائري وعداد أسئلة ولوحة نقاط وشاشة فوز.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--coral);outline-
 .hero h1{font-family:Lalezar,"Baloo Bhaijaan 2",sans-serif;font-weight:400;font-size:clamp(46px,9vw,96px);color:#fff;line-height:1;-webkit-text-stroke:3px #22223a;paint-order:stroke fill;text-shadow:0 6px 0 #22223a}
 .hero p{margin:10px auto 0;display:inline-block;background:#22223a;color:#fff;border-radius:999px;padding:4px 18px;font-weight:700;font-size:clamp(14px,1.8vw,18px)}
 .hero:not(.tall) h1{font-size:clamp(38px,6vw,64px)}
-.hero:not(.tall) p{display:none}
+.hero:not(.tall) p,.hero:not(.tall) .house{display:none}
 .tools{position:absolute;top:12px;inset-inline-end:12px;display:flex;gap:8px;z-index:2}
 .tools button{background:rgba(255,255,255,.85);color:#22223a;font-size:14px;padding:6px 14px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .bal{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
@@ -51,7 +51,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--coral);outline-
     <g class="bal"><path d="M330 330 q12 -50 -4 -96" stroke="#22223a" stroke-width="2" fill="none"/><ellipse cx="326" cy="210" rx="30" ry="37" fill="#4263eb"/><ellipse cx="317" cy="198" rx="7" ry="11" fill="#fff" opacity=".45"/><text x="326" y="224" font-family="Lalezar" font-size="40" fill="#fff" text-anchor="middle">؟</text></g>
     <g class="bal"><path d="M920 330 q-8 -50 4 -100" stroke="#22223a" stroke-width="2" fill="none"/><ellipse cx="926" cy="205" rx="32" ry="40" fill="#f59f00"/><ellipse cx="916" cy="192" rx="7" ry="12" fill="#fff" opacity=".45"/><text x="926" y="220" font-family="Lalezar" font-size="42" fill="#fff" text-anchor="middle">؟</text></g>
     <path d="M0 360 Q200 290 420 340 T860 320 T1200 330 V470 H0Z" fill="var(--hill1)"/>
-    <g transform="translate(560 262)">
+    <g class="house" transform="translate(560 262)">
       <path d="M0 70 V20 L50 -18 L100 20 V70Z" fill="#fff"/>
       <path d="M-10 24 L50 -26 L110 24" fill="none" stroke="#ff5a3c" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
       <path d="M38 70 V42 a12 12 0 0 1 24 0 V70Z" fill="#f59f00"/>
@@ -82,18 +82,21 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--coral);outline-
 .cats .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
 .cats b{display:block;line-height:1.2}
 .cats small{color:var(--mute);font-size:13px;line-height:1.35;display:block}
+.box{display:flex;gap:12px;align-items:center;background:#ffe08a;color:#22223a;border:3px solid #22223a;border-radius:20px;padding:10px 14px;margin-bottom:20px}
+.box svg{flex:none}.box p{margin:0}
 .go{display:block;margin:6px auto 0;background:var(--coral);color:#fff;font-size:24px;font-family:"Baloo Bhaijaan 2",sans-serif;padding:10px 48px;border-radius:999px;border:3px solid #22223a;box-shadow:0 6px 0 #22223a}
 .go:active{box-shadow:0 2px 0 #22223a;transform:translateY(4px)}
 </style>
 <section id="setup">
   <div class="sheet">
     <h2>جاهزين للتحدي؟</h2>
-    <p class="sub">فريقين، ٦ فقرات، و٢٤ سؤال. الفريق اللي يسأل أذكى يفوز.</p>
+    <p class="sub">فريقين، ٦ مسابقات، و٥ محاور. الفريق اللي يسأل أذكى يفوز.</p>
     <div class="teams">
       <div class="tin a"><svg width="56" height="56" viewBox="0 0 64 64"><g stroke="#22223a" stroke-width="3"><circle cx="32" cy="32" r="15" fill="#ffc21a"/><path d="M32 4v9M32 51v9M4 32h9M51 32h9M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6" stroke-linecap="round"/></g><circle cx="27" cy="30" r="2" fill="#22223a"/><circle cx="37" cy="30" r="2" fill="#22223a"/><path d="M26 37q6 5 12 0" stroke="#22223a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div style="flex:1"><label for="nA">الفريق الأول</label><input id="nA" value="فريق الشمس"></div></div>
       <div class="tin b"><svg width="56" height="56" viewBox="0 0 64 64"><path d="M40 8a24 24 0 1 0 16 40A20 20 0 0 1 40 8z" fill="#fff3b0" stroke="#22223a" stroke-width="3"/><circle cx="26" cy="32" r="2" fill="#22223a"/><path d="M22 40q5 4 10 0" stroke="#22223a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="50" cy="16" r="2.5" fill="#22223a"/><circle cx="56" cy="28" r="1.8" fill="#22223a"/></svg><div style="flex:1"><label for="nB">الفريق الثاني</label><input id="nB" value="فريق القمر"></div></div>
     </div>
     <div class="cats" id="catList"></div>
+    <div class="box"><svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="22" width="52" height="34" rx="6" fill="#f59f00" stroke="#22223a" stroke-width="3"/><rect x="6" y="14" width="52" height="12" rx="4" fill="#ffc21a" stroke="#22223a" stroke-width="3"/><circle cx="28" cy="40" r="6" fill="none" stroke="#22223a" stroke-width="3"/><path d="M34 40h12M42 40v5" stroke="#22223a" stroke-width="3" stroke-linecap="round"/></svg><p><b>قبل ما نبدأ: صندوق المفاتيح.</b> كل معلمة تكتب سؤال يحيرها في ورقة بدون اسم، وتحطه في الصندوق. نفتحه في الختام.</p></div>
     <button class="go" id="startBtn" type="button">يلا نبدأ</button>
   </div>
 </section>
@@ -116,6 +119,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--coral);outline-
 .board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;background:var(--paper);border:3px solid #22223a;border-radius:28px;box-shadow:0 8px 0 #22223a;padding:clamp(10px,1.6vw,18px)}
 .cat{border-radius:18px;padding:10px 6px 8px;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;border:3px solid #22223a}
 .cat .ic{width:44px;height:44px;display:grid;place-items:center;background:rgba(255,255,255,.22);border-radius:14px}
+.cat small{font-size:12px;opacity:.85;line-height:1.2}
 .cat span{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:clamp(14px,1.6vw,19px);line-height:1.15}
 .cell{position:relative;color:#fff;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,44px);min-height:clamp(62px,10vh,92px);border-radius:18px;border:3px solid #22223a;box-shadow:0 6px 0 #22223a,inset 0 -8px 0 rgba(0,0,0,.14),inset 0 6px 0 rgba(255,255,255,.28);text-shadow:0 3px 0 rgba(0,0,0,.25)}
 .cell:hover{transform:translateY(-3px) rotate(-1deg)}
@@ -163,6 +167,8 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--coral);outline-
 .ans{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:#22223a;color:#fff;border-radius:28px;padding:20px 22px;animation:pop .35s ease-out}
 .ans h3{font-size:16px;opacity:.7;font-family:Tajawal,sans-serif}
 .ans .a{font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.35;margin:2px 0 12px}
+.ans .kid{background:#fff;color:#22223a;border-radius:14px;padding:10px 14px;margin-top:10px}
+.ans .kid ul{margin:4px 0 0;padding-inline-start:20px}
 .ans .idea{background:rgba(255,255,255,.1);border-inline-start:6px solid var(--cc);border-radius:14px;padding:10px 14px}
 .award{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}
 .award .t{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:3px solid #22223a;border-radius:22px;padding:12px 14px;color:#22223a}
@@ -184,7 +190,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--coral);outline-
     </div>
     <div class="secret hide" id="qSecret"><svg width="44" height="48" viewBox="0 0 44 48"><rect x="4" y="20" width="36" height="26" rx="7" fill="var(--cc)" stroke="#22223a" stroke-width="3"/><path d="M12 20v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#22223a" stroke-width="4"/><circle cx="22" cy="32" r="4" fill="#22223a"/></svg><div><small>للممثلة أو المقدّمة بس: اضغطي مع الاستمرار عشان يبين</small><b id="qSecretTxt">● ● ● ● ●</b></div></div>
     <button class="reveal" id="revealBtn" type="button">افتح الجواب</button>
-    <div class="ans hide" id="qAns"><svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="32" r="14" fill="none" stroke="#ffc21a" stroke-width="7"/><path d="M34 32h26M50 32v10M58 32v7" stroke="#ffc21a" stroke-width="7" stroke-linecap="round"/></svg><div><h3>الجواب</h3><p class="a" id="qAnsTxt"></p><div class="idea"><b>الفكرة التربوية: </b><span id="qIdea"></span></div></div></div>
+    <div class="ans hide" id="qAns"><svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="32" r="14" fill="none" stroke="#ffc21a" stroke-width="7"/><path d="M34 32h26M50 32v10M58 32v7" stroke="#ffc21a" stroke-width="7" stroke-linecap="round"/></svg><div><h3>الجواب</h3><p class="a" id="qAnsTxt"></p><div class="idea"><b>المحور: <span id="qAx"></span></b><p style="margin:4px 0 0" id="qIdea"></p></div><div class="kid"><b>مع طفل الروضة نسأل:</b><ul id="qKids"></ul></div></div></div>
     <div class="award" id="award"></div>
   </div>
 </section>
@@ -196,6 +202,10 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--coral);outline-
 .fin div{border:3px solid #22223a;border-radius:22px;padding:14px;color:#22223a}
 .fin div:first-child{background:#ffe08a}.fin div:last-child{background:#c9d6ff}
 .fin b{display:block;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:48px;line-height:1.1}
+.axes{display:grid;gap:8px;text-align:start;margin-bottom:24px}
+.axes div{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:16px;padding:10px 12px}
+.axes i{width:14px;height:14px;border-radius:50%;flex:none;margin-top:7px}
+.axes b{display:block}
 .conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:6}
 .conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -205,6 +215,8 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--coral);outline-
     <svg width="130" height="130" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 6h28v16a14 14 0 0 1-28 0z" fill="#ffc21a" stroke="#22223a" stroke-width="2.5"/><path d="M18 11H9a10 10 0 0 0 11 12M46 11h9a10 10 0 0 1-11 12" fill="none" stroke="#22223a" stroke-width="2.5"/><rect x="28" y="36" width="8" height="10" fill="#f59f00" stroke="#22223a" stroke-width="2.5"/><rect x="17" y="46" width="30" height="10" rx="3" fill="#ff5a3c" stroke="#22223a" stroke-width="2.5"/><text x="32" y="25" font-family="Lalezar" font-size="18" text-anchor="middle" fill="#22223a">؟</text></svg>
     <h2 id="winner"></h2>
     <div class="fin" id="fin"></div>
+    <div class="box" style="text-align:start"><svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="22" width="52" height="34" rx="6" fill="#f59f00" stroke="#22223a" stroke-width="3"/><path d="M6 22 L14 6 H58 L58 22" fill="#ffc21a" stroke="#22223a" stroke-width="3"/><circle cx="28" cy="40" r="6" fill="none" stroke="#22223a" stroke-width="3"/><path d="M34 40h12M42 40v5" stroke="#22223a" stroke-width="3" stroke-linecap="round"/></svg><p><b>الختام: نفتح صندوق المفاتيح.</b> كل وحدة تسحب سؤال كتبته زميلتها، وتجاوب عليه أو تحوّله لسؤال يفتح باب نقاش.</p></div>
+    <div class="axes" id="axes"></div>
     <button class="go" id="againBtn" type="button">لعبة جديدة</button>
   </div>
 </section>
@@ -223,51 +235,69 @@ const IC={
 const SUN='<svg width="50" height="50" viewBox="0 0 64 64"><g stroke="#22223a" stroke-width="3"><circle cx="32" cy="32" r="15" fill="#ffc21a"/><path d="M32 4v9M32 51v9M4 32h9M51 32h9M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6" stroke-linecap="round"/></g><circle cx="27" cy="30" r="2" fill="#22223a"/><circle cx="37" cy="30" r="2" fill="#22223a"/><path d="M26 37q6 5 12 0" stroke="#22223a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
 const MOON='<svg width="50" height="50" viewBox="0 0 64 64"><path d="M40 8a24 24 0 1 0 16 40A20 20 0 0 1 40 8z" fill="#fff3b0" stroke="#22223a" stroke-width="3"/><circle cx="26" cy="32" r="2" fill="#22223a"/><path d="M22 40q5 4 10 0" stroke="#22223a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="50" cy="16" r="2.5" fill="#22223a"/><circle cx="56" cy="28" r="1.8" fill="#22223a"/></svg>';
 const CATS=[
- {n:"المحقق كونان",c:"#3b5bdb",ic:"det",t:"limit",time:90,s:"٣ أسئلة بس لحل القضية",how:"الفريق له ٣ أسئلة يوجهها للمقدّمة، وجوابها «إي» أو «لا». سؤال واحد أو أقل = النقاط كاملة · سؤالين = ٧٥٪ · ٣ أسئلة = النص.",
+ {n:"المحقق كونان",c:"#3b5bdb",ic:"det",t:"limit",time:120,ax:"المعرفي والفكري",s:"لغز غامض و٣ أسئلة بس",
+  how:"المقدّمة تقرا نهاية قصة غامضة. الفريق له ٣ أسئلة، والمقدّمة تجاوب بس: «إي» أو «لا» أو «ما له علاقة». بعدها يحلّون اللغز. سؤال واحد أو أقل = النقاط كاملة · سؤالين = ٧٥٪ · ٣ أسئلة = النص.",
+  msg:"السؤال الذكي يختصر الطريق للمعرفة، والحكم السريع قبل السؤال في الغالب يطلع غلط.",
+  kids:["«شنو تلاحظ؟»","«شلون عرفت؟»","«شنو تتوقع السبب؟»"],
   qs:[
-  {p:"دخلت المعلمة الفصل الصبح، ولقت الأرض مبلولة جنب الشباك. ومحد دخل الفصل من أمس. شنو صار؟",a:"الشباك كان مفتوح من أمس، ونزل مطر في الليل.",i:"السؤال المغلق الذكي (إي أو لا) يقدر يختصر الاحتمالات بسرعة لو انطرح بالترتيب الصح."},
-  {p:"أم تقول إن ولدها يرجع البيت ولانش بوكسه فاضي كل يوم، بس المعلمة تقول إنه ما ياكل في الفسحة. شنو السالفة؟",a:"يعطي أكله لصديقه اللي دايماً ينسى أكله.",i:"قبل ما نحكم على الطفل، السؤال يكشف قيمة جميلة (المشاركة) كانت مخفية."},
-  {p:"طفلة تحب الرسم، وفجأة صارت ترسم كل شي باللون الأسود. المعلمة ما قلقت، سألت ٣ أسئلة وعرفت السبب. شنو هو؟",a:"علبة ألوانها ضاعت وما بقى عندها إلا القلم الأسود، واستحت تقول.",i:"لا نستعجل في التفسير النفسي. السؤال الهادي يوصلنا للسبب الحقيقي."},
-  {p:"ركن القراءة في الفصل فاضي كل يوم وقت اللعب الحر، مع إن الكتب جديدة وحلوة. ليش؟",a:"الكتب محطوطة على رف عالي ما يوصله الأطفال.",i:"أحياناً السؤال يكشف مشكلة في البيئة، مو في الطفل."}]},
- {n:"تخمين الشخصية",c:"#f76707",ic:"mask",t:"limit",time:90,s:"شخصية مخفية و٣ أسئلة",how:"وحدة من الفريق الثاني (أو المقدّمة) تشوف الشخصية بالسر وتمثلها. الفريق يسأل ٣ أسئلة جوابها «إي» أو «لا»، وبعدها يخمّن.",
+  {p:"فازت سارة في سباق جري، وما أخذت لا ميدالية ولا كأس، ومع هذا كانت في قمة سعادتها. شلون؟",a:"كانت تهرب من كلب يلحقها في الشارع."},
+  {p:"رجل دخل مقهى وطلب كوب ماي. الموظف فجأة صرخ في وجهه بصوت عالي. الرجل شكره وطلع مبسوط بدون ما يشرب. ليش؟",a:"كان عنده فواق (حازوقة)، والخرعة وقّفته، فما احتاج الماي."},
+  {p:"رجل ساكن في الدور العشرين. كل صبح ينزل بالمصعد للدور الأرضي، وإذا رجع يطلع بالمصعد للدور العاشر بس ويكمل بالدرج. إلا في الأيام الممطرة، يطلع بالمصعد للعشرين على طول. ليش؟",a:"الرجل قصير، وإيده توصل لين زر الدور العاشر بس. في المطر معاه مظلة يضغط فيها زر العشرين."},
+  {p:"رجل دفّ سيارته لين وصل عند فندق، وأول ما وصل عرف إنه أفلس. شنو السالفة؟",a:"كان يلعب لعبة «بنك الحظ» (مونوبولي)، ووقفت سيارته على فندق لاعب ثاني وما قدر يدفع."}]},
+ {n:"من أنا؟",c:"#f76707",ic:"mask",t:"limit",time:90,ax:"المعرفي والفكري",s:"بطاقة سرية و٣ أسئلة",
+  how:"وحدة من الفريق الثاني (أو المقدّمة) تشوف البطاقة بالسر. الفريق يسأل ٣ أسئلة جوابها «إي» أو «لا»، وبعدها يخمّن. التصنيف مكتوب على الشاشة عشان يساعدهم.",
+  msg:"كل سؤال عام يشطب احتمالات كثيرة مرة وحدة. «هل هو في آسيا؟» أقوى من «هل هو في الكويت؟».",
+  kids:["لعبة «شنو في الكيس؟»: «شنو لونه؟»","«وين نلقاه؟»","«شنو نسوي فيه؟»"],
   qs:[
-  {p:"منو أنا؟ خمّنوا المهنة المخفية.",s:"رجل الإطفاء",a:"رجل الإطفاء",i:"الأسئلة العامة أول («يشتغل برّا؟») وبعدها الدقيقة. هذا تفكير منظم نعلمه للطفل."},
-  {p:"منو أنا؟ خمّنوا المهنة المخفية.",s:"الطبيب البيطري",a:"الطبيب البيطري",i:"كل سؤال يشطب مجموعة كاملة من الاحتمالات. الطفل يتعلم التصنيف بالسؤال."},
-  {p:"منو أنا؟ خمّنوا المهنة المخفية.",s:"ساعي البريد",a:"ساعي البريد",i:"لعبة التخمين تزيد حصيلة الطفل من كلمات المهن والأدوات والأماكن."},
-  {p:"منو أنا؟ خمّنوا المهنة المخفية.",s:"مربّي النحل",a:"مربّي النحل",i:"الشخصية الغريبة تفتح باب لمعرفة جديدة: «شنو يلبس؟ ليش؟ شنو ينتج؟»."}]},
- {n:"قول بس لا تقول",c:"#d6336c",ic:"talk",t:"judge",time:60,s:"اشرح بدون الكلمات الممنوعة",how:"وحدة من الفريق تشرح الكلمة لفريقها بدون ما تقولها، وبدون الكلمات الممنوعة. عندها دقيقة.",
+  {p:"من أنا؟ التصنيف: مكان أو معلم مشهور",s:"سوق المباركية",a:"سوق المباركية"},
+  {p:"من أنا؟ التصنيف: شخصية تاريخية",s:"ابن بطوطة",a:"ابن بطوطة"},
+  {p:"من أنا؟ التصنيف: اختراع غيّر العالم",s:"البوصلة",a:"البوصلة"},
+  {p:"من أنا؟ التصنيف: قيمة إنسانية",s:"التسامح",a:"التسامح"}]},
+ {n:"كلمة السر",c:"#d6336c",ic:"talk",t:"judge",time:60,ax:"اللغوي",s:"بالأسئلة بس، وبدون الكلمات الممنوعة",
+  how:"وحدة من الفريق تعطي ظهرها للشاشة. زميلاتها ممنوعات يشرحون أو يمثلون: مسموح لهم يسألونها أسئلة بس توصلها للكلمة، وبدون الكلمات الممنوعة. إذا وحدة قالت جملة مو سؤال، تنلغي الجولة. عندهم دقيقة.",
+  msg:"لما نمنع الكلمة السهلة، نضطر ندوّر على وصف ومرادفات. هذا بالضبط اللي يوسع الحصيلة اللغوية.",
+  kids:["«شنو لونه؟ شنو صوته؟ وين نشوفه؟»","«شلون كان شعورك؟»","نعيد كلام الطفل بجملة أوضح ونضيف له كلمة جديدة"],
   qs:[
-  {p:"مدرسة",f:["معلمة","فصل","طلاب"],a:"مدرسة",i:"لما نمنع الكلمات السهلة، نضطر ندوّر على مرادفات ووصف. هذا بالضبط اللي يوسع لغة الطفل."},
-  {p:"مطر",f:["غيم","ماي","شتا"],a:"مطر",i:"الوصف بالحواس (نسمع، نحس، نشوف) أسلوب ممتاز لبناء المفردات."},
-  {p:"صداقة",f:["صديق","رفيج","نلعب"],a:"صداقة",i:"المفاهيم المجردة نوصلها للطفل بالمواقف والأمثلة، مو بالتعريف."},
-  {p:"فضول",f:["سؤال","أعرف","اكتشاف"],a:"فضول",i:"الفضول هو أصل كل سؤال. نحميه عند الطفل ولا نطفيه."}]},
- {n:"حوّل السؤال",c:"#0c8599",ic:"turn",t:"judge",time:60,s:"من سؤال مغلق لسؤال مفتوح",how:"هذا سؤال مغلق جوابه «إي» أو «لا». حوّلوه لسؤال مفتوح يخلي الطفل يفكر ويتكلم. ممتاز = كامل · مقبول = النص.",
+  {p:"الحنين",f:["ذكريات","قديم","شوق"],a:"مثال سؤال: «شنو تحسين لما تشوفين صورك وأنتي صغيرة؟»"},
+  {p:"الشغف",f:["حب","هواية","حماس"],a:"مثال سؤال: «شنو الشعور اللي يخليج تشتغلين على شي ساعات وما تتعبين؟»"},
+  {p:"المرونة",f:["تكيّف","تغيير","تنكسر"],a:"مثال سؤال: «شنو نسمي الشخص اللي تتغير خطته فجأة ويمشي معاها بدون ما يضيق خلقه؟»"},
+  {p:"الإيثار",f:["أناني","غيري","تضحية"],a:"مثال سؤال: «شنو القيمة اللي تخليج تعطين أكلج لأحد وأنتي بعد جوعانة؟»"}]},
+ {n:"بدّلي نبرة السؤال",c:"#0c8599",ic:"turn",t:"judge",time:90,ax:"النفسي",s:"من سؤال جامد لسؤال يطمّن",
+  how:"على الشاشة موقف وسؤال جامد. الفريق يحوّله لسؤال واحد ألطف يطمّن ويفتح باب. المقدّمة تحكم على اللباقة، وإنه بدون حكم، وإنه يفتح باب للحل. ممتاز = كامل · مقبول = النص.",
+  msg:"نبرة السؤال تأثر على الشعور: ممكن تطمّن وتشجّع، وممكن تخلي الواحد يتردد أو يخاف يغلط.",
+  kids:["«شنو يساعدك تجرب؟»","«تبي تبدي معاي؟»","«شلون تحس الحين؟» ونعطيه وقت يفكر"],
   qs:[
-  {p:"«هل التفاحة لونها أحمر؟»",a:"«شنو الألوان اللي ممكن تكون فيها التفاحة؟»",i:"السؤال المفتوح يطلع أكثر من جواب صح، ويشجع الطفل يتكلم."},
-  {p:"«هل استمتعتوا بالقصة؟»",a:"«أي جزء في القصة عجبك أكثر؟ وليش؟»",i:"«وليش؟» تحول الجواب من كلمة لجملة، وتبني التعبير عند الطفل."},
-  {p:"«هل الشجرة تحتاج ماي؟»",a:"«شنو بيصير للشجرة لو ما سقيناها أسبوع كامل؟»",i:"سؤال «شنو بيصير لو» يبني التفكير العلمي والتوقع."},
-  {p:"«أنت زعلان؟»",a:"«شنو اللي صار اليوم وخلاك تحس كذا؟»",i:"السؤال المفتوح عن المشاعر ما يحط الكلمة في فم الطفل، يخليه يسمّي شعوره بنفسه."}]},
- {n:"موقف وقيمة",c:"#2b8a3e",ic:"heart",t:"judge",time:90,s:"سؤال يوصل الطفل للقيمة",how:"اقروا الموقف. شنو السؤال اللي توجهونه للطفل عشان يوصل للقيمة بنفسه، بدون محاضرة وبدون اتهام؟",
+  {p:"طفلة مترددة تشارك في الحلقة. السؤال الجامد: «ليش ما تجاوبين؟»",a:"«شنو يساعدج تجربين؟ تبين نبدي سوا؟»"},
+  {p:"صديقتج تقول بإحباط: «أنا دايماً أفشل، ما في فايدة أحاول». السؤال الجامد: «ليش دايماً متشائمة؟»",a:"«تتذكرين شي كنتي خايفة منه ونجحتي فيه؟ شنو ساعدج وقتها؟»"},
+  {p:"زميلة دخلت الغرفة معصبة وتصارخ بسبب سوء فهم بسيط. السؤال الجامد: «ليش تصارخين؟»",a:"«شنو اللي صار؟ أبي أفهم منج.»"},
+  {p:"طفل يبكي ويرفض يدخل مكان جديد. السؤال الجامد: «ليش تبكي؟ ما في شي يخوّف!»",a:"«تبي نكتشف سوا شنو في داخل؟ شنو تتوقع نلقى؟»"}]},
+ {n:"شنو السالفة؟",c:"#2b8a3e",ic:"heart",t:"judge",time:120,ax:"الاجتماعي والقيمي",s:"تمثيل بدون كلام، والفريق يسأل",
+  how:"ممثلة من الفريق الثاني تشوف الموقف بالسر وتمثله بدون كلام، وتجاوب بهز الراس بس. الفريق يسألها لين يعرف شنو الموقف، وبعدها يقترح التصرف المناسب. عرفوا الموقف واقترحوا تصرف = كامل · عرفوا الموقف بس = النص.",
+  msg:"السؤال يساعدنا نفهم الموقف ووجهة نظر الثاني قبل ما نحكم أو نقرر شنسوي.",
+  kids:["«شنو صار؟»","«شلون تتوقع رفيجك حس؟»","«شنو الحل اللي يرضيكم الاثنين؟»"],
   qs:[
-  {p:"طفل أخذ لعبة صديقه بالقوة.",a:"«لو أحد أخذ لعبتك وأنت تلعب فيها، شلون بتحس؟ وشنو كان المفروض يسوي؟» · القيمة: الاستئذان.",i:"لما الطفل يحط نفسه مكان غيره، القيمة تطلع منه هو."},
-  {p:"طفلة رمت ورقة على الأرض.",a:"«وين بيت الورقة؟ ولو كل واحد فينا رمى ورقة، شلون بيصير فصلنا؟» · القيمة: النظافة والمسؤولية.",i:"سؤال «لو كل واحد» يبين للطفل أثر تصرفه على الجماعة."},
-  {p:"طفل ضحك على زميله لما طاح.",a:"«تتذكر مرة طحت؟ شنو كنت تتمنى الناس تسوي لك؟» · القيمة: الرحمة والتعاطف.",i:"ربط الموقف بتجربة الطفل نفسه أقوى من أي نصيحة."},
-  {p:"طفل كسر كوب، وقال إن أخوه هو اللي كسره.",a:"«تعال نفكر سوا: لو الكوب يقدر يتكلم، شنو بيقول صار له؟» وبعدها: «شلون نصلحها؟» · القيمة: الصدق.",i:"السؤال اللي فيه أمان وبدون اتهام يخلي قول الصدق أسهل على الطفل."}]},
- {n:"ليش؟ ليش؟",c:"#7048e8",ic:"why",t:"judge",time:120,s:"من الكلام للشعور الحقيقي",how:"وحدة تمثل دور الطفل وتعرف السبب الحقيقي بالسر. الفريق يسأل بهدوء (ليش؟ شنو صار؟ شلون حسيت؟) لين يوصل للشعور. وصلوا = كامل · قربوا = النص.",
+  {p:"الممثلة تمثل الموقف بدون كلام. اسألوها لين تعرفون شنو صار.",s:"طفلين يبون نفس اللعبة في نفس الوقت.",a:"طفلين يبون نفس اللعبة. التصرف: نتناوب أو نلعب فيها سوا."},
+  {p:"الممثلة تمثل الموقف بدون كلام. اسألوها لين تعرفون شنو صار.",s:"طفل جديد يبي يلعب مع الأطفال ويستحي يطلب.",a:"طفل جديد يستحي يطلب يلعب. التصرف: ندعوه يلعب ويانا."},
+  {p:"الممثلة تمثل الموقف بدون كلام. اسألوها لين تعرفون شنو صار.",s:"طفلة طاح أكلها على الأرض في الفسحة، وصارت حزينة.",a:"طاح أكلها في الفسحة. التصرف: نقاسمها أكلنا."},
+  {p:"الممثلة تمثل الموقف بدون كلام. اسألوها لين تعرفون شنو صار.",s:"طفل كسر لعبة صديقه بالغلط، وخايف يقول.",a:"كسر لعبة صديقه بالغلط وخايف. التصرف: يعتذر ويقول الصدق."}]},
+ {n:"لا تقولين الجواب!",c:"#7048e8",ic:"why",t:"judge",time:120,ax:"التربوي والتعليمي",s:"وصّليه للمعلومة بالأسئلة بس",
+  how:"المقدّمة تمثل دور طفل ما يعرف المعلومة. الفريق يطرح أسئلة تخليه يتوقع ويلاحظ ويجرب لين يوصل بنفسه، بدون ما يقول النتيجة. وصّلوه بأسئلة استكشاف = كامل · وصّلوه بس فيها تلميح كبير = النص · قالوا الجواب = صفر.",
+  msg:"السؤال يوجّه التعلّم: بدل ما نعطي الطفل المعلومة جاهزة، نخليه يلاحظ ويجرّب ويوصل لها بنفسه.",
+  kids:["«شنو تتوقع يصير؟»","«شلون نجرب فكرتنا؟»","«شنو لاحظت؟ شنو تغيّر؟»"],
   qs:[
-  {p:"الطفل يقول: «ما أبي آكل!»",s:"أبي أخلص بسرعة عشان ألحق ألعب بالمكعبات قبل لا يأخذها أحد.",a:"يبي يلحق يلعب بالمكعبات قبل لا يأخذها أحد.",i:"ورا الرفض في الغالب رغبة. السؤال يكشفها ويخلينا نلقى حل وسط."},
-  {p:"الطفل يقول: «ما أبي أروح الحمام!»",s:"أخاف من صوت السيفون العالي.",a:"يخاف من صوت السيفون العالي.",i:"الخوف الصغير يطلع كعناد. السؤال يحوله لشي نقدر نتعامل معاه."},
-  {p:"الطفلة تقول: «ما أبي أشارك بالنشيد!»",s:"أستحي لأن سني الأمامي طايح وأخاف يضحكون علي.",a:"تستحي لأن سنها الأمامي طايح وتخاف يضحكون عليها.",i:"الخجل يحتاج أسئلة لطيفة وصبر، مو إجبار."},
-  {p:"الطفلة تقول: «ما أحب صديقتي سارة بعد!»",s:"سارة صارت تلعب مع البنت الجديدة، وأحس إنها نستني.",a:"تحس إن صديقتها نستها لما صارت تلعب مع البنت الجديدة.",i:"السؤال المتدرج يوصل من الكلام الظاهر للشعور العميق، ويساعد الطفل يسمّي مشاعره."}]}
+  {p:"الهدف: الطفل يكتشف إن الثلج يذوب في الحر.",a:"مثال: «شنو تتوقع يصير لو حطينا الثلج في الشمس؟ وفي الثلاجة؟ وين ذاب أسرع؟ ليش؟»"},
+  {p:"الهدف: الطفل يكتشف إن بعض الأشياء تطفو وبعضها تغرق.",a:"مثال: «شنو تتوقع يصير للحجرة في الماي؟ وللإسفنجة؟ خلنا نجرب. شنو لاحظت؟»"},
+  {p:"الهدف: الطفل يكتشف إن النبتة تحتاج شمس عشان تكبر.",a:"مثال: «لو حطينا نبتة عند الشباك ونبتة في الكبت، شنو تتوقع يصير بعد أسبوع؟ شنو الفرق بينهم؟»"},
+  {p:"الهدف: الطفل يكتشف إن الظل يتغير مكانه مع حركة الشمس.",a:"مثال: «وين ظلك الصبح؟ وين بيكون بعد الظهر؟ تعال نرسمه بالطباشير ونرجع نشوفه. شنو تغيّر؟»"}]}
 ];
 const VALS=[100,200,300,400],AR=["٠","١","٢","٣"];
-const KEY="qpower-v1";
+const KEY="qpower-v2";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let S={phase:"setup",names:["فريق الشمس","فريق القمر"],pts:[0,0],done:{},turn:0,hist:[]};
 let cur=null,qUsed=0,tLeft=60,tMax=60,tId=null,actx=null;
 
-$("catList").innerHTML=CATS.map(c=>`<div><span class="ic" style="background:${c.c}">${IC[c.ic]}</span><span><b>${esc(c.n)}</b><small>${esc(c.s)}</small></span></div>`).join("");
+$("catList").innerHTML=CATS.map(c=>`<div><span class="ic" style="background:${c.c}">${IC[c.ic]}</span><span><b>${esc(c.n)}</b><small>${esc(c.ax)} · ${esc(c.s)}</small></span></div>`).join("");
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(d){if(d&&d.phase){S=d;return}try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.pts)S=o}}catch(e){}}
@@ -286,7 +316,7 @@ function renderBoard(){
   else{h=CATS.map(catH).join("");for(let r=0;r<4;r++)for(let ci=0;ci<6;ci++)h+=cellH(ci,r)}
   $("board").innerHTML=h;
 }
-const catH=c=>`<div class="cat" style="background:${c.c}"><span class="ic">${IC[c.ic]}</span><span>${esc(c.n)}</span></div>`;
+const catH=c=>`<div class="cat" style="background:${c.c}"><span class="ic">${IC[c.ic]}</span><span>${esc(c.n)}</span><small>${esc(c.ax)}</small></div>`;
 function renderAll(){
   if(S.phase==="game"){show("game");renderScore();renderBoard();if(Object.keys(S.done).length>=24)finish()}
   else if(S.phase==="end")finish();
@@ -308,7 +338,7 @@ function openQ(k){
   $("qSecret").classList.toggle("hide",!q.s);$("qSecretTxt").textContent="● ● ● ● ●";
   $("toks").classList.toggle("hide",c.t!=="limit");
   $("qAns").classList.add("hide");$("revealBtn").classList.remove("hide");
-  $("qAnsTxt").textContent=q.a;$("qIdea").textContent=q.i;
+  $("qAnsTxt").textContent=q.a;$("qAx").textContent=c.ax;$("qIdea").textContent=c.msg;$("qKids").innerHTML=c.kids.map(k=>`<li>${esc(k)}</li>`).join("");
   stopT();tMax=tLeft=c.time;drawT();$("tStart").textContent="ابدأ الوقت";
   renderToks();
   $("q").classList.remove("hide");$("q").scrollTop=0;
@@ -329,6 +359,7 @@ function finish(){
   const [a,b]=S.pts;
   $("winner").textContent=a===b?"تعادل!":"مبروك "+S.names[a>b?0:1];
   $("fin").innerHTML=[0,1].map(i=>`<div>${esc(S.names[i])}<b>${S.pts[i]}</b></div>`).join("");
+  const seen=new Set();$("axes").innerHTML=CATS.filter(c=>!seen.has(c.ax)&&seen.add(c.ax)).map(c=>`<div><i style="background:${c.c}"></i><span><b>${esc(c.ax)}</b>${esc(c.msg)}</span></div>`).join("");
   confetti();
 }
 function confetti(){
