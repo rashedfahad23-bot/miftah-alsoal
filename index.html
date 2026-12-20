@@ -4,341 +4,333 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>قوة السؤال</title>
-<meta name="claude:search" content="لعبة مسابقات جماعية بين فريقين على طريقة سين جيم، لورشة معلمات رياض الأطفال عن قوة السؤال. منظر مرسوم بسماء وتلال وبالونات أسئلة، ولوحة من ست مسابقات ملونة بنقاط ١٠٠ إلى ٤٠٠: المحقق كونان، من أنا، كلمة السر، بدّلي نبرة السؤال، شنو السالفة، لا تقولين الجواب. بعد كل جواب يظهر المحور وأمثلة أسئلة لطفل الروضة. فيها مؤقت دائري وعداد أسئلة ولوحة نقاط وشاشة فوز.">
+<meta name="claude:search" content="برنامج مسابقات «قوة السؤال» بين فريقين على طريقة سين جيم، لورشة معلمات. ثيم بني وبرونزي بمفتاح قديم، والخانات على شكل مفاتيح بأرقام ١٠٠ إلى ٤٠٠. ست فقرات: المحقق كونان، منو أنا، وين بنطير، خماشير، قول بس لا تقول، جاوب بسؤال. فيها مؤقت دائري وتلميحات تنكشف بالتدريج وأعلام ورسومات للأجوبة ولوحة نقاط.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sky:light-dark(#9fdcff,#14224d);--sky2:light-dark(#d6f1ff,#22346b);--hill1:light-dark(#9ed99a,#23485a);--hill2:light-dark(#5cbf6a,#1a3a48);--hill3:light-dark(#3a9d55,#132e3a);--sunc:light-dark(#ffcf3f,#f3ecc8);--bg:light-dark(#fff3d6,#0f1d33);--paper:light-dark(#fffaf0,#182a46);--ink:light-dark(#22223a,#f5f0e3);--mute:light-dark(#6a6478,#aab4c8);--line:light-dark(#f0dfb8,#2d4166);--dot:light-dark(#f4dfae,#1a2c4a);--coral:#ff5a3c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#1f1611;--bg2:#2c1f17;--card:#33251b;--line:#5a4330;--gold:#d9ae6a;--gold2:#f1d39a;--ink:#f6ead6;--mute:#bba58a;--coral:#e8774c}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);background-image:radial-gradient(var(--dot) 2px,transparent 2.5px);background-size:26px 26px;color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.1;margin:0}
+body{margin:0;background:radial-gradient(120% 90% at 85% 0%,#6b4a2f 0%,#3a2819 38%,var(--bg) 75%) fixed;color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi",Tajawal,sans-serif;line-height:1.15;margin:0;font-weight:700}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:16px;min-height:44px;padding:8px 18px;font-weight:800;transition:transform .12s}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 18px;font-weight:800;transition:transform .12s,filter .12s}
 button:active{transform:translateY(2px)}
-button:focus-visible,input:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 .hide{display:none!important}
+.btn{background:linear-gradient(#e7c07c,#b8874a);color:#2a1a0e;border:1px solid #f3d9a3;box-shadow:0 3px 0 #6e4b26}
+.ghost{background:rgba(255,235,200,.08);color:var(--ink);border:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="brz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c789"/><stop offset=".5" stop-color="#a87a45"/><stop offset="1" stop-color="#6e4a27"/></linearGradient>
+  <symbol id="bigkey" viewBox="0 0 520 220">
+   <g fill="url(#brz)" stroke="#3b2614" stroke-width="3">
+    <path d="M150 110m-78 0a78 78 0 1 0 156 0a78 78 0 1 0 -156 0z"/>
+    <rect x="222" y="96" width="250" height="28" rx="12"/>
+    <path d="M418 124h22v34h-14v20h-24v-20h-10z"/>
+    <path d="M454 124h18v28h-18z"/>
+    <rect x="214" y="86" width="22" height="48" rx="8"/><rect x="242" y="90" width="12" height="40" rx="5"/>
+   </g>
+   <g fill="none" stroke="#3b2614" stroke-width="5" stroke-linecap="round">
+    <circle cx="150" cy="110" r="44"/><path d="M106 110c20-30 68-30 88 0c-20 30-68 30-88 0z"/><circle cx="150" cy="110" r="8" fill="#3b2614"/>
+    <path d="M150 32c-14 10-14 22 0 30c14-8 14-20 0-30zM150 188c-14-10-14-22 0-30c14 8 14 20 0 30zM72 110c10-14 22-14 30 0c-8 14-20 14-30 0z"/>
+   </g>
+  </symbol>
+ </defs>
+</svg>
 
 <style>
-.hero{position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2));height:clamp(170px,26vh,230px);transition:height .3s}
-.hero.tall{height:clamp(300px,52vh,470px)}
-.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
-.hero .ttl{position:absolute;inset-inline:0;top:clamp(14px,3vh,34px);text-align:center;padding:0 16px}
-.hero h1{font-family:Lalezar,"Baloo Bhaijaan 2",sans-serif;font-weight:400;font-size:clamp(46px,9vw,96px);color:#fff;line-height:1;-webkit-text-stroke:3px #22223a;paint-order:stroke fill;text-shadow:0 6px 0 #22223a}
-.hero p{margin:10px auto 0;display:inline-block;background:#22223a;color:#fff;border-radius:999px;padding:4px 18px;font-weight:700;font-size:clamp(14px,1.8vw,18px)}
-.hero:not(.tall) h1{font-size:clamp(38px,6vw,64px)}
-.hero:not(.tall) p,.hero:not(.tall) .house{display:none}
-.tools{position:absolute;top:12px;inset-inline-end:12px;display:flex;gap:8px;z-index:2}
-.tools button{background:rgba(255,255,255,.85);color:#22223a;font-size:14px;padding:6px 14px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
-.bal{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
-.bal:nth-of-type(2){animation-delay:-1.6s}.bal:nth-of-type(3){animation-delay:-3.1s}
-@keyframes sway{50%{transform:translateY(-10px) rotate(3deg)}}
-.cloud{animation:drift 40s linear infinite}
-@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(80px)}}
+header{position:relative;padding:18px max(4vw,16px) 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header .bk{position:absolute;inset-inline-start:-40px;top:-10px;width:min(46vw,520px);opacity:.35;pointer-events:none;transform:rotate(-8deg)}
+header h1{flex:1;font-size:clamp(30px,4.6vw,54px);color:var(--gold);text-shadow:0 2px 0 #000}
+header .tools{display:flex;gap:8px}
+header .tools button{font-size:15px;padding:6px 14px;min-height:40px}
 </style>
-<div class="hero tall" id="hero">
-  <svg class="scene" viewBox="0 0 1200 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle cx="1040" cy="110" r="58" fill="var(--sunc)"/>
-    <circle cx="1040" cy="110" r="80" fill="var(--sunc)" opacity=".25"/>
-    <g class="cloud" fill="#fff" opacity=".9"><ellipse cx="200" cy="120" rx="70" ry="24"/><ellipse cx="240" cy="104" rx="44" ry="30"/><ellipse cx="170" cy="110" rx="34" ry="22"/></g>
-    <g class="cloud" fill="#fff" opacity=".75" style="animation-duration:55s"><ellipse cx="760" cy="70" rx="56" ry="18"/><ellipse cx="790" cy="58" rx="34" ry="24"/></g>
-    <g class="bal"><path d="M130 330 q-10 -60 6 -120" stroke="#22223a" stroke-width="2" fill="none"/><ellipse cx="140" cy="180" rx="38" ry="46" fill="#ff5a3c"/><ellipse cx="128" cy="165" rx="9" ry="14" fill="#fff" opacity=".45"/><text x="140" y="196" font-family="Lalezar" font-size="50" fill="#fff" text-anchor="middle">؟</text></g>
-    <g class="bal"><path d="M330 330 q12 -50 -4 -96" stroke="#22223a" stroke-width="2" fill="none"/><ellipse cx="326" cy="210" rx="30" ry="37" fill="#4263eb"/><ellipse cx="317" cy="198" rx="7" ry="11" fill="#fff" opacity=".45"/><text x="326" y="224" font-family="Lalezar" font-size="40" fill="#fff" text-anchor="middle">؟</text></g>
-    <g class="bal"><path d="M920 330 q-8 -50 4 -100" stroke="#22223a" stroke-width="2" fill="none"/><ellipse cx="926" cy="205" rx="32" ry="40" fill="#f59f00"/><ellipse cx="916" cy="192" rx="7" ry="12" fill="#fff" opacity=".45"/><text x="926" y="220" font-family="Lalezar" font-size="42" fill="#fff" text-anchor="middle">؟</text></g>
-    <path d="M0 360 Q200 290 420 340 T860 320 T1200 330 V470 H0Z" fill="var(--hill1)"/>
-    <g class="house" transform="translate(560 262)">
-      <path d="M0 70 V20 L50 -18 L100 20 V70Z" fill="#fff"/>
-      <path d="M-10 24 L50 -26 L110 24" fill="none" stroke="#ff5a3c" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M38 70 V42 a12 12 0 0 1 24 0 V70Z" fill="#f59f00"/>
-      <circle cx="56" cy="58" r="2.6" fill="#22223a"/>
-      <rect x="10" y="30" width="18" height="16" rx="3" fill="#9fdcff"/><rect x="72" y="30" width="18" height="16" rx="3" fill="#9fdcff"/>
-    </g>
-    <path d="M0 400 Q260 340 520 392 T1000 372 T1200 380 V470 H0Z" fill="var(--hill2)"/>
-    <g fill="var(--hill3)"><circle cx="90" cy="372" r="34"/><rect x="85" y="380" width="10" height="34"/><circle cx="1110" cy="360" r="40"/><rect x="1104" y="372" width="12" height="38"/></g>
-    <path d="M0 438 Q300 400 600 432 T1200 424 V470 H0Z" fill="var(--hill3)"/>
-  </svg>
-  <div class="tools"><button id="undoBtn" type="button">تراجع</button><button id="newBtn" type="button">لعبة جديدة</button></div>
-  <div class="ttl"><h1 id="wsName">قوة السؤال</h1><p>ورشة معلمات الروضة · كل سؤال ذكي يفتح باب</p></div>
-</div>
+<header>
+  <svg class="bk" viewBox="0 0 520 220" aria-hidden="true"><use href="#bigkey"/></svg>
+  <h1 id="ttl">برنامج قوة السؤال</h1>
+  <div class="tools"><button class="ghost" id="undoBtn" type="button">تراجع</button><button class="ghost" id="newBtn" type="button">لعبة جديدة</button></div>
+</header>
 
 <style>
-#setup{max-width:860px;margin:-34px auto 0;padding:0 16px 48px;position:relative}
-.sheet{background:var(--paper);border:3px solid #22223a;border-radius:28px;box-shadow:0 8px 0 #22223a;padding:clamp(20px,4vw,36px)}
-#setup h2{font-size:clamp(28px,4.4vw,40px);text-align:center;margin-bottom:6px}
-#setup .sub{text-align:center;color:var(--mute);margin:0 0 22px}
-.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
-.tin{display:flex;align-items:center;gap:12px;border-radius:22px;padding:12px 14px;border:3px solid #22223a}
-.tin.a{background:#ffe08a}.tin.b{background:#c9d6ff}
-.tin svg{flex:none}
-.tin label{display:block;font-weight:800;color:#22223a;font-size:14px}
-.tin input{width:100%;font-size:20px;font-weight:800;border:0;border-radius:12px;padding:8px 12px;background:#fff;color:#22223a}
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;margin:22px 0}
-.cats div{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:16px;padding:8px 10px}
-.cats .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
-.cats b{display:block;line-height:1.2}
-.cats small{color:var(--mute);font-size:13px;line-height:1.35;display:block}
-.box{display:flex;gap:12px;align-items:center;background:#ffe08a;color:#22223a;border:3px solid #22223a;border-radius:20px;padding:10px 14px;margin-bottom:20px}
+#setup{max-width:900px;margin:0 auto;padding:10px 16px 48px}
+.panel{background:linear-gradient(var(--bg2),var(--card));border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,34px);box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,230,190,.1)}
+#setup h2{font-size:clamp(26px,4vw,38px);color:var(--gold2);text-align:center}
+#setup .sub{text-align:center;color:var(--mute);margin:6px 0 22px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.tin{border:1px solid var(--line);border-radius:18px;padding:12px 14px;background:rgba(0,0,0,.18)}
+.tin label{display:block;font-weight:800;color:var(--gold);font-size:14px;margin-bottom:4px}
+.tin input{width:100%;font-size:20px;font-weight:800;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#1a120d;color:var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:10px;margin:22px 0}
+.cats div{display:flex;gap:10px;align-items:center;border-radius:14px;padding:8px 10px;background:rgba(0,0,0,.18)}
+.cats i{width:12px;align-self:stretch;border-radius:6px;flex:none}
+.cats b{display:block;line-height:1.25}
+.cats small{color:var(--mute);font-size:13px;line-height:1.4;display:block}
+.box{display:flex;gap:12px;align-items:center;border:1px dashed var(--gold);border-radius:16px;padding:10px 14px;margin-bottom:20px;color:var(--ink)}
 .box svg{flex:none}.box p{margin:0}
-.go{display:block;margin:6px auto 0;background:var(--coral);color:#fff;font-size:24px;font-family:"Baloo Bhaijaan 2",sans-serif;padding:10px 48px;border-radius:999px;border:3px solid #22223a;box-shadow:0 6px 0 #22223a}
-.go:active{box-shadow:0 2px 0 #22223a;transform:translateY(4px)}
+.go{display:block;margin:0 auto;font-size:22px;padding:10px 46px;border-radius:999px}
 </style>
 <section id="setup">
-  <div class="sheet">
+  <div class="panel">
     <h2>جاهزين للتحدي؟</h2>
-    <p class="sub">فريقين، ٦ مسابقات، و٥ محاور. الفريق اللي يسأل أذكى يفوز.</p>
+    <p class="sub">فريقين، ٦ فقرات، و٢٤ مفتاح. الفريق اللي يسأل أذكى يفوز.</p>
     <div class="teams">
-      <div class="tin a"><svg width="56" height="56" viewBox="0 0 64 64"><g stroke="#22223a" stroke-width="3"><circle cx="32" cy="32" r="15" fill="#ffc21a"/><path d="M32 4v9M32 51v9M4 32h9M51 32h9M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6" stroke-linecap="round"/></g><circle cx="27" cy="30" r="2" fill="#22223a"/><circle cx="37" cy="30" r="2" fill="#22223a"/><path d="M26 37q6 5 12 0" stroke="#22223a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div style="flex:1"><label for="nA">الفريق الأول</label><input id="nA" value="فريق الشمس"></div></div>
-      <div class="tin b"><svg width="56" height="56" viewBox="0 0 64 64"><path d="M40 8a24 24 0 1 0 16 40A20 20 0 0 1 40 8z" fill="#fff3b0" stroke="#22223a" stroke-width="3"/><circle cx="26" cy="32" r="2" fill="#22223a"/><path d="M22 40q5 4 10 0" stroke="#22223a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="50" cy="16" r="2.5" fill="#22223a"/><circle cx="56" cy="28" r="1.8" fill="#22223a"/></svg><div style="flex:1"><label for="nB">الفريق الثاني</label><input id="nB" value="فريق القمر"></div></div>
+      <div class="tin"><label for="nA">الفريق الأول</label><input id="nA" value="الفريق الأول"></div>
+      <div class="tin"><label for="nB">الفريق الثاني</label><input id="nB" value="الفريق الثاني"></div>
     </div>
     <div class="cats" id="catList"></div>
-    <div class="box"><svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="22" width="52" height="34" rx="6" fill="#f59f00" stroke="#22223a" stroke-width="3"/><rect x="6" y="14" width="52" height="12" rx="4" fill="#ffc21a" stroke="#22223a" stroke-width="3"/><circle cx="28" cy="40" r="6" fill="none" stroke="#22223a" stroke-width="3"/><path d="M34 40h12M42 40v5" stroke="#22223a" stroke-width="3" stroke-linecap="round"/></svg><p><b>قبل ما نبدأ: صندوق المفاتيح.</b> كل معلمة تكتب سؤال يحيرها في ورقة بدون اسم، وتحطه في الصندوق. نفتحه في الختام.</p></div>
-    <button class="go" id="startBtn" type="button">يلا نبدأ</button>
+    <div class="box"><svg width="70" height="30" viewBox="0 0 520 220" aria-hidden="true"><use href="#bigkey"/></svg><p><b>صندوق المفاتيح:</b> كل معلمة تكتب سؤال بدون اسم وتحطه في الصندوق، ونفتحه في الختام.</p></div>
+    <button class="btn go" id="startBtn" type="button">يلا نبدأ</button>
   </div>
 </section>
 
 <style>
-#game{max-width:1240px;margin:-40px auto 0;padding:0 max(2vw,12px) 32px;position:relative}
-.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin-bottom:16px}
-.team{position:relative;display:flex;align-items:center;gap:12px;border-radius:24px;padding:10px 16px;border:3px solid #22223a;box-shadow:0 6px 0 #22223a;color:#22223a}
-.team.a{background:#ffe08a}.team.b{background:#c9d6ff}
-.team svg{flex:none}
+#game{max-width:1240px;margin:0 auto;padding:6px max(2vw,12px) 32px;position:relative}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+.team{position:relative;display:flex;align-items:center;gap:12px;border-radius:18px;padding:10px 16px;background:linear-gradient(var(--bg2),var(--card));border:1px solid var(--line)}
+.team.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,174,106,.25)}
 .team .nm{font-weight:800;font-size:clamp(15px,1.8vw,20px);flex:1;line-height:1.2}
-.team .pt{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1}
+.team .tag{font-size:12px;color:#2a1a0e;background:var(--gold);border-radius:99px;padding:0 10px;font-weight:800;visibility:hidden}
+.team.on .tag{visibility:visible}
+.team .pt{font-family:"Reem Kufi",sans-serif;font-size:clamp(30px,4.4vw,48px);line-height:1;color:var(--gold2)}
 .team .adj{display:flex;flex-direction:column;gap:3px}
-.team .adj button{min-height:24px;padding:0 9px;font-size:13px;background:rgba(255,255,255,.7);color:#22223a;border-radius:9px}
-.team .tag{position:absolute;top:-14px;inset-inline-start:18px;background:var(--coral);color:#fff;border:2px solid #22223a;border-radius:999px;padding:0 12px;font-size:13px;font-weight:800;opacity:0;transform:translateY(6px);transition:.25s}
-.team.on .tag{opacity:1;transform:none}
-.team.on{animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 6px 0 #22223a,0 0 0 8px rgba(255,90,60,.25)}}
-.vs{font-family:Lalezar,sans-serif;font-size:34px;color:#fff;background:#22223a;border-radius:50%;width:58px;height:58px;display:grid;place-items:center;line-height:1}
-.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;background:var(--paper);border:3px solid #22223a;border-radius:28px;box-shadow:0 8px 0 #22223a;padding:clamp(10px,1.6vw,18px)}
-.cat{border-radius:18px;padding:10px 6px 8px;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;border:3px solid #22223a}
-.cat .ic{width:44px;height:44px;display:grid;place-items:center;background:rgba(255,255,255,.22);border-radius:14px}
-.cat small{font-size:12px;opacity:.85;line-height:1.2}
-.cat span{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:clamp(14px,1.6vw,19px);line-height:1.15}
-.cell{position:relative;color:#fff;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,44px);min-height:clamp(62px,10vh,92px);border-radius:18px;border:3px solid #22223a;box-shadow:0 6px 0 #22223a,inset 0 -8px 0 rgba(0,0,0,.14),inset 0 6px 0 rgba(255,255,255,.28);text-shadow:0 3px 0 rgba(0,0,0,.25)}
-.cell:hover{transform:translateY(-3px) rotate(-1deg)}
-.cell.done{background:var(--bg)!important;color:var(--mute);box-shadow:none;text-shadow:none;border-style:dashed;border-color:var(--line);font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:Tajawal,sans-serif;font-weight:700;cursor:default}
-.cell.done:hover{transform:none}
-@media(max-width:700px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}.cat{grid-column:1/-1;flex-direction:row;justify-content:center;padding:6px}.cat .ic{width:34px;height:34px}.score{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs{display:none}.team svg{display:none}}
-.foot{font-size:13px;color:var(--mute);text-align:center;margin-top:16px}
+.team .adj button{min-height:24px;padding:0 9px;font-size:13px;border-radius:9px}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1vw,12px)}
+.cat{border-radius:16px;padding:10px 6px;text-align:center;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:78px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.35)}
+.cat span{font-family:"Reem Kufi",sans-serif;font-size:clamp(14px,1.7vw,20px);line-height:1.2}
+.cat small{font-size:12px;opacity:.85}
+.key{background:none;padding:0;min-height:0;border-radius:0;position:relative;filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+.key svg{display:block;width:100%;height:auto}
+.key:hover{transform:translateY(-3px) rotate(-2deg)}
+.key text{font-family:"Reem Kufi",sans-serif;font-weight:700}
+.key.done{cursor:default;filter:none;opacity:.55}
+.key.done:hover{transform:none}
+@media(max-width:700px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{grid-column:1/-1;min-height:52px;flex-direction:row;gap:8px}}
+.foot{font-size:13px;color:var(--mute);text-align:center;margin-top:14px}
 </style>
 <section id="game" class="hide">
   <div class="score" id="score"></div>
   <div class="board" id="board"></div>
-  <p class="foot">الأسئلة مسودة مبدئية للتعديل.</p>
+  <p class="foot">اضغطي على أي مفتاح عشان يفتح السؤال.</p>
 </section>
 
 <style>
-#q{position:fixed;inset:0;z-index:5;overflow:auto;background:var(--bg);background-image:radial-gradient(var(--dot) 2px,transparent 2.5px);background-size:26px 26px;animation:pop .28s ease-out}
-@keyframes pop{from{opacity:0;transform:scale(.97)}}
-#q .top{background:var(--cc);color:#fff;border-bottom:4px solid #22223a;padding:14px max(4vw,16px) 40px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:relative}
-#q .top .ic{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none}
-#q .top h2{font-size:clamp(26px,3.6vw,42px);flex:1}
-#q .val{background:#fff;color:#22223a;border:3px solid #22223a;border-radius:999px;padding:2px 20px;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:28px;box-shadow:0 4px 0 #22223a}
-#q .top .back{background:rgba(255,255,255,.9);color:#22223a}
-#q .body{max-width:1000px;margin:-28px auto 0;padding:0 16px 40px;display:grid;gap:18px;position:relative}
-.how{background:#22223a;color:#fff;border-radius:16px;padding:10px 16px;font-size:15px;margin:0;justify-self:start}
-.prompt{position:relative;background:var(--paper);border:4px solid #22223a;border-radius:30px;box-shadow:0 8px 0 var(--cc);padding:clamp(22px,4vw,40px);font-size:clamp(26px,4vw,44px);font-weight:800;line-height:1.35}
-.forb{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.forb span{display:inline-flex;align-items:center;gap:6px;background:#ffe3de;color:#c92a12;border:3px solid #c92a12;border-radius:999px;padding:2px 16px;font-size:clamp(18px,2.4vw,24px)}
-.forb span::before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid currentColor;background:linear-gradient(45deg,transparent 42%,currentColor 42% 58%,transparent 58%)}
-.ctrl{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.ring{position:relative;width:104px;height:104px;flex:none}
+#q{position:fixed;inset:0;z-index:5;overflow:auto;background:radial-gradient(120% 90% at 85% 0%,#5a3e27 0%,#2e2015 40%,var(--bg) 80%);animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.98)}}
+#q .top{background:var(--cc);color:#fff;padding:14px max(4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#q .top h2{font-size:clamp(24px,3.4vw,40px);flex:1}
+#q .top small{display:block;font-family:Tajawal,sans-serif;font-size:14px;opacity:.85}
+#q .val{background:linear-gradient(#f1d39a,#c08f52);color:#2a1a0e;border-radius:999px;padding:2px 20px;font-family:"Reem Kufi",sans-serif;font-size:26px}
+#q .body{max-width:1000px;margin:0 auto;padding:22px 16px 40px;display:grid;gap:18px}
+.how{color:var(--mute);font-size:15px;margin:0;border-inline-start:4px solid var(--cc);padding-inline-start:12px}
+.prompt{background:linear-gradient(var(--bg2),var(--card));border:1px solid var(--line);border-top:4px solid var(--cc);border-radius:24px;padding:clamp(20px,4vw,38px);font-size:clamp(24px,3.6vw,40px);font-weight:800;line-height:1.4;text-align:center}
+.prompt .big{font-family:"Reem Kufi",sans-serif;font-size:clamp(44px,9vw,96px);color:var(--gold2);line-height:1.1}
+.clues{display:flex;gap:clamp(10px,3vw,28px);justify-content:center;flex-wrap:wrap;margin-top:8px}
+.clue{width:clamp(96px,16vw,150px);aspect-ratio:1;border-radius:50%;background:#f5ead8;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:.3s}
+.clue svg{width:62%;height:62%}
+.clue.off{background:#3a2a1e;border:2px dashed var(--line);box-shadow:none}
+.clue.off svg{display:none}
+.clue.off::after{content:"؟";font-family:"Reem Kufi",sans-serif;font-size:42px;color:var(--mute)}
+.ctrl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ring{position:relative;width:100px;height:100px;flex:none}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:36px}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Reem Kufi",sans-serif;font-size:34px}
 .ring.low b{color:var(--coral)}
-.pill{background:var(--paper);border:3px solid #22223a;box-shadow:0 4px 0 #22223a;color:var(--ink)}
-.toks{display:flex;align-items:center;gap:10px;background:var(--paper);border:3px solid #22223a;border-radius:20px;padding:6px 12px}
+.toks{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:18px;padding:6px 12px;background:rgba(0,0,0,.2)}
 .toks .lbl{font-weight:800;font-size:15px}
-.tok{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--cc);color:#fff;font-family:Lalezar,sans-serif;font-size:26px;border:3px solid #22223a;transition:.2s}
-.tok.used{background:transparent;color:var(--mute);border-style:dashed;transform:scale(.85)}
-.toks button{min-height:40px;padding:0 12px;background:var(--bg)}
-.secret{display:flex;gap:14px;align-items:center;background:repeating-linear-gradient(135deg,var(--paper) 0 14px,var(--bg) 14px 28px);border:3px dashed #22223a;border-radius:22px;padding:14px 18px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
-.secret svg{flex:none}
-.secret small{display:block;color:var(--mute);font-size:14px}
-.secret b{font-size:24px}
-.reveal{justify-self:center;background:var(--cc);color:#fff;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:24px;padding:10px 40px;border-radius:999px;border:3px solid #22223a;box-shadow:0 6px 0 #22223a}
-.ans{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:#22223a;color:#fff;border-radius:28px;padding:20px 22px;animation:pop .35s ease-out}
-.ans h3{font-size:16px;opacity:.7;font-family:Tajawal,sans-serif}
-.ans .a{font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.35;margin:2px 0 12px}
-.ans .kid{background:#fff;color:#22223a;border-radius:14px;padding:10px 14px;margin-top:10px}
-.ans .kid ul{margin:4px 0 0;padding-inline-start:20px}
-.ans .idea{background:rgba(255,255,255,.1);border-inline-start:6px solid var(--cc);border-radius:14px;padding:10px 14px}
-.award{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}
-.award .t{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:3px solid #22223a;border-radius:22px;padding:12px 14px;color:#22223a}
-.award .t.a{background:#ffe08a}.award .t.b{background:#c9d6ff}.award .t.n{background:var(--paper);color:var(--ink)}
+.tok{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--cc);color:#fff;font-family:"Reem Kufi",sans-serif;font-size:20px;transition:.2s}
+.tok.used{background:transparent;color:var(--mute);border:2px dashed var(--line);transform:scale(.85)}
+.toks button{min-height:38px;padding:0 12px}
+.reveal{justify-self:center;font-size:22px;padding:10px 42px;border-radius:999px}
+.ans{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:linear-gradient(#3b2a1d,#2a1d14);border:1px solid var(--gold);border-radius:24px;padding:18px 22px;animation:pop .35s ease-out}
+.ans .art{width:clamp(110px,18vw,170px)}
+.ans .art:empty{display:none}
+.ans .art svg{width:100%;height:auto;display:block;border-radius:10px}
+.ans h3{font-size:15px;color:var(--mute);font-family:Tajawal,sans-serif;font-weight:700}
+.ans .a{font-family:"Reem Kufi",sans-serif;font-size:clamp(26px,4vw,44px);color:var(--gold2);line-height:1.25;margin:2px 0 8px}
+.ans .msg{font-size:15px;color:var(--mute);margin:0}
+.award{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px}
+.award .t{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:12px 14px;background:rgba(0,0,0,.2)}
 .award .t b{flex:1 1 100%;font-size:17px}
-.award .t b small{font-weight:700;opacity:.7}
-.award button{background:#fff;color:#22223a;border:3px solid #22223a;box-shadow:0 4px 0 #22223a;font-size:17px}
+.award .t b small{font-weight:700;color:var(--mute)}
 </style>
 <section id="q" class="hide" aria-live="polite">
-  <div class="top"><span class="ic" id="qIc"></span><h2 id="qCat"></h2><span class="val" id="qVal"></span><button class="back" id="backBtn" type="button">رجوع للوحة</button></div>
+  <div class="top"><h2><span id="qCat"></span><small id="qSub"></small></h2><span class="val" id="qVal"></span><button class="ghost" id="backBtn" type="button">رجوع للوحة</button></div>
   <div class="body">
     <p class="how" id="qHow"></p>
     <div class="prompt" id="qPrompt"></div>
     <div class="ctrl">
-      <div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="var(--paper)" stroke="var(--line)" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="var(--cc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="0"/></svg><b id="tm">60</b></div>
-      <button class="pill" id="tStart" type="button">ابدأ الوقت</button>
-      <button class="pill" id="tReset" type="button">إعادة</button>
-      <div class="toks hide" id="toks"><span class="lbl">الأسئلة المتبقية</span><span class="tok">؟</span><span class="tok">؟</span><span class="tok">؟</span><button id="qAdd" type="button">استخدموا سؤال</button><button id="qSub" type="button" aria-label="رجّع سؤال">↶</button></div>
+      <div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#1a120d" stroke="#4a3626" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="var(--gold)" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="0"/></svg><b id="tm">60</b></div>
+      <button class="ghost" id="tStart" type="button">ابدأ الوقت</button>
+      <button class="ghost" id="tReset" type="button">إعادة</button>
+      <div class="toks hide" id="toks"><span class="lbl" id="tokLbl">الأسئلة المتبقية</span><span class="tok">؟</span><span class="tok">؟</span><span class="tok">؟</span><button class="ghost" id="qAdd" type="button">استخدموا سؤال</button><button class="ghost" id="qSub2" type="button" aria-label="تراجع خطوة">↶</button></div>
+      <button class="ghost hide" id="clueBtn" type="button">اكشفي التلميح التالي</button>
     </div>
-    <div class="secret hide" id="qSecret"><svg width="44" height="48" viewBox="0 0 44 48"><rect x="4" y="20" width="36" height="26" rx="7" fill="var(--cc)" stroke="#22223a" stroke-width="3"/><path d="M12 20v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#22223a" stroke-width="4"/><circle cx="22" cy="32" r="4" fill="#22223a"/></svg><div><small>للممثلة أو المقدّمة بس: اضغطي مع الاستمرار عشان يبين</small><b id="qSecretTxt">● ● ● ● ●</b></div></div>
-    <button class="reveal" id="revealBtn" type="button">افتح الجواب</button>
-    <div class="ans hide" id="qAns"><svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="32" r="14" fill="none" stroke="#ffc21a" stroke-width="7"/><path d="M34 32h26M50 32v10M58 32v7" stroke="#ffc21a" stroke-width="7" stroke-linecap="round"/></svg><div><h3>الجواب</h3><p class="a" id="qAnsTxt"></p><div class="idea"><b>المحور: <span id="qAx"></span></b><p style="margin:4px 0 0" id="qIdea"></p></div><div class="kid"><b>مع طفل الروضة نسأل:</b><ul id="qKids"></ul></div></div></div>
+    <button class="btn reveal" id="revealBtn" type="button">افتحي الجواب</button>
+    <div class="ans hide" id="qAns"><div class="art" id="qArt"></div><div><h3>الجواب</h3><p class="a" id="qAnsTxt"></p><p class="msg" id="qMsg"></p></div></div>
     <div class="award" id="award"></div>
   </div>
 </section>
 
 <style>
-#end{max-width:820px;margin:-34px auto 0;padding:0 16px 48px;text-align:center;position:relative}
-#end h2{font-family:Lalezar,sans-serif;font-weight:400;font-size:clamp(44px,8vw,76px);color:var(--coral);-webkit-text-stroke:2px #22223a;paint-order:stroke fill}
-.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:20px 0 26px}
-.fin div{border:3px solid #22223a;border-radius:22px;padding:14px;color:#22223a}
-.fin div:first-child{background:#ffe08a}.fin div:last-child{background:#c9d6ff}
-.fin b{display:block;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:48px;line-height:1.1}
-.axes{display:grid;gap:8px;text-align:start;margin-bottom:24px}
-.axes div{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:16px;padding:10px 12px}
-.axes i{width:14px;height:14px;border-radius:50%;flex:none;margin-top:7px}
-.axes b{display:block}
+#end{max-width:820px;margin:0 auto;padding:10px 16px 48px;text-align:center}
+#end h2{font-size:clamp(38px,7vw,68px);color:var(--gold2)}
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:20px 0 22px}
+.fin div{border:1px solid var(--line);border-radius:18px;padding:14px;background:rgba(0,0,0,.2)}
+.fin b{display:block;font-family:"Reem Kufi",sans-serif;font-size:46px;line-height:1.1;color:var(--gold)}
 .conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:6}
-.conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+.conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
 <section id="end" class="hide">
-  <div class="sheet">
-    <svg width="130" height="130" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 6h28v16a14 14 0 0 1-28 0z" fill="#ffc21a" stroke="#22223a" stroke-width="2.5"/><path d="M18 11H9a10 10 0 0 0 11 12M46 11h9a10 10 0 0 1-11 12" fill="none" stroke="#22223a" stroke-width="2.5"/><rect x="28" y="36" width="8" height="10" fill="#f59f00" stroke="#22223a" stroke-width="2.5"/><rect x="17" y="46" width="30" height="10" rx="3" fill="#ff5a3c" stroke="#22223a" stroke-width="2.5"/><text x="32" y="25" font-family="Lalezar" font-size="18" text-anchor="middle" fill="#22223a">؟</text></svg>
+  <div class="panel">
+    <svg width="260" height="110" viewBox="0 0 520 220" aria-hidden="true"><use href="#bigkey"/></svg>
     <h2 id="winner"></h2>
     <div class="fin" id="fin"></div>
-    <div class="box" style="text-align:start"><svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="22" width="52" height="34" rx="6" fill="#f59f00" stroke="#22223a" stroke-width="3"/><path d="M6 22 L14 6 H58 L58 22" fill="#ffc21a" stroke="#22223a" stroke-width="3"/><circle cx="28" cy="40" r="6" fill="none" stroke="#22223a" stroke-width="3"/><path d="M34 40h12M42 40v5" stroke="#22223a" stroke-width="3" stroke-linecap="round"/></svg><p><b>الختام: نفتح صندوق المفاتيح.</b> كل وحدة تسحب سؤال كتبته زميلتها، وتجاوب عليه أو تحوّله لسؤال يفتح باب نقاش.</p></div>
-    <div class="axes" id="axes"></div>
-    <button class="go" id="againBtn" type="button">لعبة جديدة</button>
+    <div class="box" style="text-align:start"><svg width="70" height="30" viewBox="0 0 520 220" aria-hidden="true"><use href="#bigkey"/></svg><p><b>الختام: نفتح صندوق المفاتيح.</b> كل وحدة تسحب سؤال كتبته زميلتها، وتجاوب عليه أو تحوّله لسؤال يفتح باب نقاش.</p></div>
+    <button class="btn go" id="againBtn" type="button">لعبة جديدة</button>
   </div>
 </section>
 <div class="conf" id="conf"></div>
 
 <script>
 {
-const IC={
- det:'<svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><circle cx="13" cy="13" r="8.5"/><path d="M19.5 19.5L28 28"/></svg>',
- mask:'<svg width="30" height="30" viewBox="0 0 32 32"><path d="M4 9c8-3 16-3 24 0 0 10-5 17-12 17S4 19 4 9z" fill="#fff"/><ellipse cx="11" cy="14" rx="3" ry="2.2" fill="#22223a"/><ellipse cx="21" cy="14" rx="3" ry="2.2" fill="#22223a"/><path d="M11 20q5 3 10 0" stroke="#22223a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
- talk:'<svg width="30" height="30" viewBox="0 0 32 32"><path d="M5 6h22a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H14l-7 6v-6H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#fff"/><path d="M11 10l10 8M21 10l-10 8" stroke="#22223a" stroke-width="3" stroke-linecap="round"/></svg>',
- turn:'<svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12a10 10 0 0 1 18-4l2 3"/><path d="M26 5v6h-6"/><path d="M26 20a10 10 0 0 1-18 4l-2-3"/><path d="M6 27v-6h6"/></svg>',
- heart:'<svg width="30" height="30" viewBox="0 0 32 32"><path d="M16 28S3 20 3 11a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 9-13 17-13 17z" fill="#fff"/><path d="M11 14l4 4 7-7" stroke="#22223a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- why:'<svg width="30" height="30" viewBox="0 0 32 32"><text x="9" y="24" font-family="Lalezar" font-size="22" fill="#fff" text-anchor="middle">؟</text><text x="23" y="26" font-family="Lalezar" font-size="16" fill="#fff" opacity=".8" text-anchor="middle">؟</text><text x="16" y="13" font-family="Lalezar" font-size="12" fill="#fff" opacity=".6" text-anchor="middle">؟</text></svg>'
+/* رسومات صغيرة للتلميحات والأجوبة */
+const FL={
+ pt:'<svg viewBox="0 0 90 60"><rect width="36" height="60" fill="#046a38"/><rect x="36" width="54" height="60" fill="#da291c"/><circle cx="36" cy="30" r="12" fill="#ffe14a" stroke="#7a5a00" stroke-width="1.5"/><rect x="31" y="24" width="10" height="13" rx="2" fill="#fff" stroke="#da291c" stroke-width="2"/></svg>',
+ kw:'<svg viewBox="0 0 90 60"><rect width="90" height="20" fill="#007a3d"/><rect y="20" width="90" height="20" fill="#fff"/><rect y="40" width="90" height="20" fill="#ce1126"/><path d="M0 0L22 20V40L0 60z" fill="#000"/></svg>',
+ eg:'<svg viewBox="0 0 90 60"><rect width="90" height="20" fill="#ce1126"/><rect y="20" width="90" height="20" fill="#fff"/><rect y="40" width="90" height="20" fill="#000"/><path d="M45 22c-3 0-4 3-4 5l-7-2 4 6-2 6h18l-2-6 4-6-7 2c0-2-1-5-4-5z" fill="#c09300"/></svg>',
+ fr:'<svg viewBox="0 0 90 60"><rect width="30" height="60" fill="#002654"/><rect x="30" width="30" height="60" fill="#fff"/><rect x="60" width="30" height="60" fill="#ce1126"/></svg>',
+ tr:'<svg viewBox="0 0 90 60"><rect width="90" height="60" fill="#e30a17"/><circle cx="33" cy="30" r="15" fill="#fff"/><circle cx="37" cy="30" r="12" fill="#e30a17"/><path d="M50 30l12.4-4-7.7 10.5V23.5L62.4 34z" fill="#fff"/></svg>',
+ bh:'<svg viewBox="0 0 90 60"><rect width="90" height="60" fill="#da291c"/><path d="M0 0H22L34 6 22 12 34 18 22 24 34 30 22 36 34 42 22 48 34 54 22 60H0z" fill="#fff"/></svg>'
 };
-const SUN='<svg width="50" height="50" viewBox="0 0 64 64"><g stroke="#22223a" stroke-width="3"><circle cx="32" cy="32" r="15" fill="#ffc21a"/><path d="M32 4v9M32 51v9M4 32h9M51 32h9M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6" stroke-linecap="round"/></g><circle cx="27" cy="30" r="2" fill="#22223a"/><circle cx="37" cy="30" r="2" fill="#22223a"/><path d="M26 37q6 5 12 0" stroke="#22223a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
-const MOON='<svg width="50" height="50" viewBox="0 0 64 64"><path d="M40 8a24 24 0 1 0 16 40A20 20 0 0 1 40 8z" fill="#fff3b0" stroke="#22223a" stroke-width="3"/><circle cx="26" cy="32" r="2" fill="#22223a"/><path d="M22 40q5 4 10 0" stroke="#22223a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="50" cy="16" r="2.5" fill="#22223a"/><circle cx="56" cy="28" r="1.8" fill="#22223a"/></svg>';
+const IC={
+ ball:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff" stroke="#333" stroke-width="3"/><path d="M32 20l10 7-4 12H26l-4-12z" fill="#333"/><path d="M32 4v16M42 27l15-5M38 39l9 13M26 39l-9 13M22 27L7 22" stroke="#333" stroke-width="3"/></svg>',
+ cup:'<svg viewBox="0 0 64 64"><path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="#f2b51c" stroke="#8a5a00" stroke-width="2.5"/><path d="M18 12H9a9 9 0 0 0 10 11M46 12h9a9 9 0 0 1-10 11" fill="none" stroke="#8a5a00" stroke-width="3"/><rect x="28" y="36" width="8" height="10" fill="#e0a412"/><rect x="18" y="46" width="28" height="10" rx="3" fill="#b07a10"/></svg>',
+ mosque:'<svg viewBox="0 0 64 64"><rect x="6" y="20" width="6" height="38" fill="#e9c98a"/><rect x="52" y="20" width="6" height="38" fill="#e9c98a"/><path d="M6 20l3-8 3 8M52 20l3-8 3 8" fill="#d9a441"/><path d="M16 58V36a16 16 0 0 1 32 0v22z" fill="#f3d595"/><path d="M20 34a12 12 0 0 1 24 0z" fill="#e0a412"/><path d="M28 58V48a4 4 0 0 1 8 0v10z" fill="#8a5a2b"/><path d="M32 14v8" stroke="#c99a2e" stroke-width="2"/><path d="M33 10a3 3 0 1 0 0 5 4 4 0 1 1 0-5z" fill="#c99a2e"/></svg>',
+ mic:'<svg viewBox="0 0 64 64"><rect x="24" y="6" width="16" height="30" rx="8" fill="#9aa3ad" stroke="#444" stroke-width="2.5"/><path d="M24 18h16M24 24h16" stroke="#6b7480" stroke-width="2"/><path d="M16 30a16 16 0 0 0 32 0" fill="none" stroke="#444" stroke-width="3"/><path d="M32 46v10M22 58h20" stroke="#444" stroke-width="3" stroke-linecap="round"/></svg>',
+ scarf:'<svg viewBox="0 0 64 64"><path d="M10 14c8 4 14-4 22 0s14-4 22 0v36c-8-4-14 4-22 0s-14 4-22 0z" fill="#fbf5ea" stroke="#b9ab92" stroke-width="2.5"/><path d="M20 18v32M32 16v34M44 18v32" stroke="#ddd2bd" stroke-width="2"/></svg>',
+ planet:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="28" ry="9" fill="none" stroke="#86b8d8" stroke-width="4"/><circle cx="32" cy="32" r="15" fill="#e9b96e"/><path d="M19 28h26M18 35h28" stroke="#c98d3e" stroke-width="2.5"/><path d="M5 37c10 7 44 7 54-2" fill="none" stroke="#86b8d8" stroke-width="4"/></svg>',
+ star:'<svg viewBox="0 0 64 64"><path d="M32 4l8 18 20 2-15 13 5 20-18-11-18 11 5-20L4 24l20-2z" fill="#ffcc33" stroke="#c98d00" stroke-width="2.5" stroke-linejoin="round"/></svg>',
+ knife:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#3a2a1e"/><path d="M14 52L74 26c8-3 12 2 6 7L40 56z" fill="#d9dde2" stroke="#8a929a" stroke-width="2"/><rect x="74" y="34" width="36" height="10" rx="4" transform="rotate(-22 74 34)" fill="#6b3f22"/></svg>',
+ key:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#3a2a1e"/><use href="#bigkey" x="8" y="12" width="104" height="56"/></svg>',
+ perfume:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#3a2a1e"/><rect x="44" y="8" width="32" height="16" rx="4" fill="#d6a74a"/><rect x="54" y="22" width="12" height="8" fill="#b8893a"/><rect x="34" y="30" width="52" height="44" rx="8" fill="#e7c98f" opacity=".9" stroke="#f6e2b5" stroke-width="2"/><rect x="40" y="36" width="12" height="32" rx="4" fill="#fff" opacity=".35"/></svg>',
+ mirror:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#3a2a1e"/><ellipse cx="60" cy="34" rx="22" ry="27" fill="#c9954f" stroke="#7a5428" stroke-width="2"/><ellipse cx="60" cy="34" rx="16" ry="21" fill="#cfe2ea"/><path d="M52 24a10 14 0 0 1 10-8" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><rect x="56" y="60" width="8" height="18" rx="3" fill="#a87a45"/></svg>'
+};
+const flagArt=k=>FL[k].replace('<svg ','<svg style="border-radius:8px" ');
 const CATS=[
- {n:"المحقق كونان",c:"#3b5bdb",ic:"det",t:"limit",time:120,ax:"المعرفي والفكري",s:"لغز غامض و٣ أسئلة بس",
-  how:"المقدّمة تقرا نهاية قصة غامضة. الفريق له ٣ أسئلة، والمقدّمة تجاوب بس: «إي» أو «لا» أو «ما له علاقة». بعدها يحلّون اللغز. سؤال واحد أو أقل = النقاط كاملة · سؤالين = ٧٥٪ · ٣ أسئلة = النص.",
-  msg:"السؤال الذكي يختصر الطريق للمعرفة، والحكم السريع قبل السؤال في الغالب يطلع غلط.",
-  kids:["«شنو تلاحظ؟»","«شلون عرفت؟»","«شنو تتوقع السبب؟»"],
+ {n:"المحقق كونان",sub:"ألغاز",c:"#3d55a3",t:"limit",tok:"الأسئلة المتبقية",time:120,
+  how:"المقدّمة تقرا نهاية القصة. الفريق له ٣ أسئلة، والمقدّمة تجاوب بس: «إي» أو «لا» أو «ما له علاقة». بعدها يحلّون اللغز. سؤال واحد أو أقل = النقاط كاملة · سؤالين = ٧٥٪ · ٣ أسئلة = النص.",
+  msg:"السؤال الذكي يختصر الطريق، والحكم السريع قبل السؤال في الغالب يطلع غلط.",
   qs:[
   {p:"فازت سارة في سباق جري، وما أخذت لا ميدالية ولا كأس، ومع هذا كانت في قمة سعادتها. شلون؟",a:"كانت تهرب من كلب يلحقها في الشارع."},
-  {p:"رجل دخل مقهى وطلب كوب ماي. الموظف فجأة صرخ في وجهه بصوت عالي. الرجل شكره وطلع مبسوط بدون ما يشرب. ليش؟",a:"كان عنده فواق (حازوقة)، والخرعة وقّفته، فما احتاج الماي."},
-  {p:"رجل ساكن في الدور العشرين. كل صبح ينزل بالمصعد للدور الأرضي، وإذا رجع يطلع بالمصعد للدور العاشر بس ويكمل بالدرج. إلا في الأيام الممطرة، يطلع بالمصعد للعشرين على طول. ليش؟",a:"الرجل قصير، وإيده توصل لين زر الدور العاشر بس. في المطر معاه مظلة يضغط فيها زر العشرين."},
-  {p:"رجل دفّ سيارته لين وصل عند فندق، وأول ما وصل عرف إنه أفلس. شنو السالفة؟",a:"كان يلعب لعبة «بنك الحظ» (مونوبولي)، ووقفت سيارته على فندق لاعب ثاني وما قدر يدفع."}]},
- {n:"من أنا؟",c:"#f76707",ic:"mask",t:"limit",time:90,ax:"المعرفي والفكري",s:"بطاقة سرية و٣ أسئلة",
-  how:"وحدة من الفريق الثاني (أو المقدّمة) تشوف البطاقة بالسر. الفريق يسأل ٣ أسئلة جوابها «إي» أو «لا»، وبعدها يخمّن. التصنيف مكتوب على الشاشة عشان يساعدهم.",
-  msg:"كل سؤال عام يشطب احتمالات كثيرة مرة وحدة. «هل هو في آسيا؟» أقوى من «هل هو في الكويت؟».",
-  kids:["لعبة «شنو في الكيس؟»: «شنو لونه؟»","«وين نلقاه؟»","«شنو نسوي فيه؟»"],
+  {p:"رجل دخل مقهى وطلب كوب ماي. الموظف فجأة صرخ في وجهه بصوت عالي. الرجل شكره وطلع مبسوط بدون ما يشرب. ليش؟",a:"كان عنده فواق (حازوقة)، والخرعة وقّفته."},
+  {p:"رجل ساكن في الدور العشرين. إذا رجع البيت يطلع بالمصعد للدور العاشر بس ويكمل بالدرج، إلا في الأيام الممطرة يطلع للعشرين على طول. ليش؟",a:"الرجل قصير، وإيده توصل لين زر العاشر بس. في المطر يضغط زر العشرين بالمظلة."},
+  {p:"رجل دفّ سيارته لين وصل عند فندق، وأول ما وصل عرف إنه أفلس. شنو السالفة؟",a:"كان يلعب «بنك الحظ» (مونوبولي)، ووقف على فندق لاعب ثاني."}]},
+ {n:"منو أنا؟",sub:"شخصيات",c:"#c0682c",t:"clue",tok:"",time:60,
+  how:"تطلع ٣ تلميحات بالصور، وحدة وحدة. الفريق يخمّن الشخصية. من أول تلميح = النقاط كاملة · بعد التلميح الثاني = ٧٥٪ · بعد الثالث = النص.",
+  msg:"كل تلميح يضيّق الاحتمالات، مثل السؤال الذكي بالضبط.",
   qs:[
-  {p:"من أنا؟ التصنيف: مكان أو معلم مشهور",s:"سوق المباركية",a:"سوق المباركية"},
-  {p:"من أنا؟ التصنيف: شخصية تاريخية",s:"ابن بطوطة",a:"ابن بطوطة"},
-  {p:"من أنا؟ التصنيف: اختراع غيّر العالم",s:"البوصلة",a:"البوصلة"},
-  {p:"من أنا؟ التصنيف: قيمة إنسانية",s:"التسامح",a:"التسامح"}]},
- {n:"كلمة السر",c:"#d6336c",ic:"talk",t:"judge",time:60,ax:"اللغوي",s:"بالأسئلة بس، وبدون الكلمات الممنوعة",
-  how:"وحدة من الفريق تعطي ظهرها للشاشة. زميلاتها ممنوعات يشرحون أو يمثلون: مسموح لهم يسألونها أسئلة بس توصلها للكلمة، وبدون الكلمات الممنوعة. إذا وحدة قالت جملة مو سؤال، تنلغي الجولة. عندهم دقيقة.",
-  msg:"لما نمنع الكلمة السهلة، نضطر ندوّر على وصف ومرادفات. هذا بالضبط اللي يوسع الحصيلة اللغوية.",
-  kids:["«شنو لونه؟ شنو صوته؟ وين نشوفه؟»","«شلون كان شعورك؟»","نعيد كلام الطفل بجملة أوضح ونضيف له كلمة جديدة"],
+  {cl:["ball","pt","cup"],a:"كريستيانو رونالدو"},
+  {cl:["mosque","kw","mic"],a:"مشاري العفاسي"},
+  {cl:["eg","scarf","planet"],a:"أم كلثوم (كوكب الشرق)"},
+  {cl:["mic","kw","star"],a:"بشار الشطي"}]},
+ {n:"وين بنطير؟",sub:"دول",c:"#2a7c78",t:"limit",tok:"الأسئلة المتبقية",time:90,
+  how:"المقدّمة تعرف الدولة بالسر. الفريق يسأل ٣ أسئلة جوابها «إي» أو «لا» (مثل: «هي في أوروبا؟»)، وبعدها يخمّن وين بنطير.",
+  msg:"«هي في أوروبا؟» تشطب نص العالم بسؤال واحد. السؤال العام أول، وبعده الدقيق.",
+  qs:[{a:"فرنسا",art:"fr"},{a:"جمهورية مصر العربية",art:"eg"},{a:"تركيا",art:"tr"},{a:"مملكة البحرين",art:"bh"}]},
+ {n:"خماشير",sub:"أشياء",c:"#a23a52",t:"limit",tok:"الأسئلة المتبقية",time:90,
+  how:"المقدّمة تعرف الشي بالسر، والصورة المطبوعة عندها. الفريق يسأل ٣ أسئلة جوابها «إي» أو «لا» عن الشكل أو الاستخدام أو المكان، وبعدها يخمّن.",
+  msg:"نسأل عن الاستخدام والمكان والشكل، وكل سؤال يقرّبنا خطوة.",
+  qs:[{a:"سكين طعام",art:"knife"},{a:"مفتاح",art:"key"},{a:"عطر",art:"perfume"},{a:"مراية",art:"mirror"}]},
+ {n:"قول بس لا تقول",sub:"بطاقات اللعبة",c:"#5f7b36",t:"judge",time:60,
+  how:"اسحبوا البطاقة بالرقم اللي على الشاشة من علبة اللعبة. وحدة من الفريق تشرح الكلمة لفريقها بدون ما تقولها، وبدون الكلمات الممنوعة اللي في البطاقة. عندها دقيقة.",
+  msg:"لما نمنع الكلمة السهلة، نضطر ندوّر على وصف ومرادفات، وهذا يوسّع الحصيلة اللغوية.",
+  qs:[{n:5},{n:12},{n:21},{n:26}]},
+ {n:"جاوب بسؤال",sub:"جيبردي",c:"#7552a3",t:"judge",time:45,
+  how:"المقدّمة تقرا التعريف. الفريق لازم يجاوب على شكل سؤال، مثل: «شنو هي …؟». إذا جاوبوا بجملة عادية، ما تنحسب.",
+  msg:"الجواب الصحيح أحياناً يكون سؤال، والسؤال يفتح باب المعرفة.",
   qs:[
-  {p:"الحنين",f:["ذكريات","قديم","شوق"],a:"مثال سؤال: «شنو تحسين لما تشوفين صورك وأنتي صغيرة؟»"},
-  {p:"الشغف",f:["حب","هواية","حماس"],a:"مثال سؤال: «شنو الشعور اللي يخليج تشتغلين على شي ساعات وما تتعبين؟»"},
-  {p:"المرونة",f:["تكيّف","تغيير","تنكسر"],a:"مثال سؤال: «شنو نسمي الشخص اللي تتغير خطته فجأة ويمشي معاها بدون ما يضيق خلقه؟»"},
-  {p:"الإيثار",f:["أناني","غيري","تضحية"],a:"مثال سؤال: «شنو القيمة اللي تخليج تعطين أكلج لأحد وأنتي بعد جوعانة؟»"}]},
- {n:"بدّلي نبرة السؤال",c:"#0c8599",ic:"turn",t:"judge",time:90,ax:"النفسي",s:"من سؤال جامد لسؤال يطمّن",
-  how:"على الشاشة موقف وسؤال جامد. الفريق يحوّله لسؤال واحد ألطف يطمّن ويفتح باب. المقدّمة تحكم على اللباقة، وإنه بدون حكم، وإنه يفتح باب للحل. ممتاز = كامل · مقبول = النص.",
-  msg:"نبرة السؤال تأثر على الشعور: ممكن تطمّن وتشجّع، وممكن تخلي الواحد يتردد أو يخاف يغلط.",
-  kids:["«شنو يساعدك تجرب؟»","«تبي تبدي معاي؟»","«شلون تحس الحين؟» ونعطيه وقت يفكر"],
-  qs:[
-  {p:"طفلة مترددة تشارك في الحلقة. السؤال الجامد: «ليش ما تجاوبين؟»",a:"«شنو يساعدج تجربين؟ تبين نبدي سوا؟»"},
-  {p:"صديقتج تقول بإحباط: «أنا دايماً أفشل، ما في فايدة أحاول». السؤال الجامد: «ليش دايماً متشائمة؟»",a:"«تتذكرين شي كنتي خايفة منه ونجحتي فيه؟ شنو ساعدج وقتها؟»"},
-  {p:"زميلة دخلت الغرفة معصبة وتصارخ بسبب سوء فهم بسيط. السؤال الجامد: «ليش تصارخين؟»",a:"«شنو اللي صار؟ أبي أفهم منج.»"},
-  {p:"طفل يبكي ويرفض يدخل مكان جديد. السؤال الجامد: «ليش تبكي؟ ما في شي يخوّف!»",a:"«تبي نكتشف سوا شنو في داخل؟ شنو تتوقع نلقى؟»"}]},
- {n:"شنو السالفة؟",c:"#2b8a3e",ic:"heart",t:"judge",time:120,ax:"الاجتماعي والقيمي",s:"تمثيل بدون كلام، والفريق يسأل",
-  how:"ممثلة من الفريق الثاني تشوف الموقف بالسر وتمثله بدون كلام، وتجاوب بهز الراس بس. الفريق يسألها لين يعرف شنو الموقف، وبعدها يقترح التصرف المناسب. عرفوا الموقف واقترحوا تصرف = كامل · عرفوا الموقف بس = النص.",
-  msg:"السؤال يساعدنا نفهم الموقف ووجهة نظر الثاني قبل ما نحكم أو نقرر شنسوي.",
-  kids:["«شنو صار؟»","«شلون تتوقع رفيجك حس؟»","«شنو الحل اللي يرضيكم الاثنين؟»"],
-  qs:[
-  {p:"الممثلة تمثل الموقف بدون كلام. اسألوها لين تعرفون شنو صار.",s:"طفلين يبون نفس اللعبة في نفس الوقت.",a:"طفلين يبون نفس اللعبة. التصرف: نتناوب أو نلعب فيها سوا."},
-  {p:"الممثلة تمثل الموقف بدون كلام. اسألوها لين تعرفون شنو صار.",s:"طفل جديد يبي يلعب مع الأطفال ويستحي يطلب.",a:"طفل جديد يستحي يطلب يلعب. التصرف: ندعوه يلعب ويانا."},
-  {p:"الممثلة تمثل الموقف بدون كلام. اسألوها لين تعرفون شنو صار.",s:"طفلة طاح أكلها على الأرض في الفسحة، وصارت حزينة.",a:"طاح أكلها في الفسحة. التصرف: نقاسمها أكلنا."},
-  {p:"الممثلة تمثل الموقف بدون كلام. اسألوها لين تعرفون شنو صار.",s:"طفل كسر لعبة صديقه بالغلط، وخايف يقول.",a:"كسر لعبة صديقه بالغلط وخايف. التصرف: يعتذر ويقول الصدق."}]},
- {n:"لا تقولين الجواب!",c:"#7048e8",ic:"why",t:"judge",time:120,ax:"التربوي والتعليمي",s:"وصّليه للمعلومة بالأسئلة بس",
-  how:"المقدّمة تمثل دور طفل ما يعرف المعلومة. الفريق يطرح أسئلة تخليه يتوقع ويلاحظ ويجرب لين يوصل بنفسه، بدون ما يقول النتيجة. وصّلوه بأسئلة استكشاف = كامل · وصّلوه بس فيها تلميح كبير = النص · قالوا الجواب = صفر.",
-  msg:"السؤال يوجّه التعلّم: بدل ما نعطي الطفل المعلومة جاهزة، نخليه يلاحظ ويجرّب ويوصل لها بنفسه.",
-  kids:["«شنو تتوقع يصير؟»","«شلون نجرب فكرتنا؟»","«شنو لاحظت؟ شنو تغيّر؟»"],
-  qs:[
-  {p:"الهدف: الطفل يكتشف إن الثلج يذوب في الحر.",a:"مثال: «شنو تتوقع يصير لو حطينا الثلج في الشمس؟ وفي الثلاجة؟ وين ذاب أسرع؟ ليش؟»"},
-  {p:"الهدف: الطفل يكتشف إن بعض الأشياء تطفو وبعضها تغرق.",a:"مثال: «شنو تتوقع يصير للحجرة في الماي؟ وللإسفنجة؟ خلنا نجرب. شنو لاحظت؟»"},
-  {p:"الهدف: الطفل يكتشف إن النبتة تحتاج شمس عشان تكبر.",a:"مثال: «لو حطينا نبتة عند الشباك ونبتة في الكبت، شنو تتوقع يصير بعد أسبوع؟ شنو الفرق بينهم؟»"},
-  {p:"الهدف: الطفل يكتشف إن الظل يتغير مكانه مع حركة الشمس.",a:"مثال: «وين ظلك الصبح؟ وين بيكون بعد الظهر؟ تعال نرسمه بالطباشير ونرجع نشوفه. شنو تغيّر؟»"}]}
+  {p:"أداة يدوية من خوص النخيل، كان أهل الكويت يحركونها قدام وجوههم يخففون فيها حر الصيف قديماً.",a:"شنو هي المهفة؟"},
+  {p:"مصيدة تقليدية لصيادين الكويت تشبه القفص، لها فتحة يدخل منها السمك ويصعب عليه يطلع.",a:"شنو هو القرقور؟"},
+  {p:"كلمة كويتية توصف شي قديم ومهترئ وايد، وقلّت جودته مع الزمن.",a:"شنو معنى «قرمبع»؟"},
+  {p:"كلمة كويتية نقولها لشخص عشان يستعجل ويتحرك بسرعة، يعني «يلا بسرعة».",a:"شنو معنى «زتّك» أو «زتات»؟"}]}
 ];
-const VALS=[100,200,300,400],AR=["٠","١","٢","٣"];
-const KEY="qpower-v2";
+const VALS=[100,200,300,400];
+const KEY="qpower-v3";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let S={phase:"setup",names:["فريق الشمس","فريق القمر"],pts:[0,0],done:{},turn:0,hist:[]};
+let S={phase:"setup",names:["الفريق الأول","الفريق الثاني"],pts:[0,0],done:{},turn:0,hist:[]};
 let cur=null,qUsed=0,tLeft=60,tMax=60,tId=null,actx=null;
 
-$("catList").innerHTML=CATS.map(c=>`<div><span class="ic" style="background:${c.c}">${IC[c.ic]}</span><span><b>${esc(c.n)}</b><small>${esc(c.ax)} · ${esc(c.s)}</small></span></div>`).join("");
+$("catList").innerHTML=CATS.map(c=>`<div><i style="background:${c.c}"></i><span><b>${esc(c.n)}</b><small>${esc(c.sub)}</small></span></div>`).join("");
+
+function keySVG(c,label,done){
+  const f=done?"#4a3828":c;
+  return `<svg viewBox="0 0 220 90" aria-hidden="true">
+  <rect x="80" y="36" width="122" height="18" rx="7" fill="${f}" stroke="#20150d" stroke-width="2"/>
+  <path d="M168 54h14v18h-8v8h-12v-8h-6v-18z" fill="${f}" stroke="#20150d" stroke-width="2"/>
+  <path d="M188 54h12v14h-12z" fill="${f}" stroke="#20150d" stroke-width="2"/>
+  <rect x="76" y="30" width="12" height="30" rx="4" fill="${f}" stroke="#20150d" stroke-width="2"/>
+  <circle cx="46" cy="45" r="40" fill="${f}" stroke="#20150d" stroke-width="2"/>
+  <circle cx="46" cy="45" r="31" fill="none" stroke="rgba(255,235,200,${done?.15:.45})" stroke-width="2.5" stroke-dasharray="${done?"0":"4 4"}"/>
+  <path d="M80 39h122" stroke="rgba(255,255,255,.3)" stroke-width="3"/>
+  <text x="46" y="${done?52:55}" text-anchor="middle" font-size="${done?15:28}" fill="${done?"#bba58a":"#fff"}">${esc(label)}</text></svg>`;
+}
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(d){if(d&&d.phase){S=d;return}try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.pts)S=o}}catch(e){}}
-function show(id){for(const s of["setup","game","end"])$(s).classList.toggle("hide",s!==id);$("q").classList.add("hide");$("hero").classList.toggle("tall",id!=="game");window.scrollTo(0,0)}
+function show(id){for(const s of["setup","game","end"])$(s).classList.toggle("hide",s!==id);$("q").classList.add("hide");window.scrollTo(0,0)}
 
 function renderScore(){
-  const t=i=>`<div class="team ${i?"b":"a"} ${S.turn===i?"on":""}"><span class="tag">دورهم</span>${i?MOON:SUN}<span class="nm">${esc(S.names[i])}</span><span class="pt">${S.pts[i]}</span><span class="adj"><button type="button" data-adj="${i},50" aria-label="زيد ٥٠">+٥٠</button><button type="button" data-adj="${i},-50" aria-label="نقص ٥٠">−٥٠</button></span></div>`;
-  $("score").innerHTML=t(0)+'<span class="vs">ضد</span>'+t(1);
+  $("score").innerHTML=[0,1].map(i=>`<div class="team ${S.turn===i?"on":""}"><span class="nm">${esc(S.names[i])} <span class="tag">دورهم</span></span><span class="pt">${S.pts[i]}</span><span class="adj"><button class="ghost" type="button" data-adj="${i},50" aria-label="زيد ٥٠">+٥٠</button><button class="ghost" type="button" data-adj="${i},-50" aria-label="نقص ٥٠">−٥٠</button></span></div>`).join("");
 }
+const catH=c=>`<div class="cat" style="background:${c.c}"><span>${esc(c.n)}</span><small>${esc(c.sub)}</small></div>`;
 function cellH(ci,r){const k=ci+"-"+r,d=S.done[k],c=CATS[ci];
-  if(d===undefined)return `<button type="button" class="cell" style="background:${c.c}" data-k="${k}" aria-label="${esc(c.n)} ${VALS[r]}">${VALS[r]}</button>`;
-  return `<div class="cell done">${d===-1?"<span>—</span><span>محد عرف</span>":(d?MOON:SUN).replace(/width="50" height="50"/,'width="28" height="28"')+`<span>${esc(S.names[d])}</span>`}</div>`}
+  if(d===undefined)return `<button type="button" class="key" data-k="${k}" aria-label="${esc(c.n)} ${VALS[r]}">${keySVG(c.c,VALS[r],0)}</button>`;
+  return `<div class="key done" title="${esc(d===-1?"محد عرف":S.names[d])}">${keySVG(c.c,d===-1?"محد":(d?"فريق ٢":"فريق ١"),1)}</div>`}
 function renderBoard(){
   let h="";
   if(matchMedia("(max-width:700px)").matches){CATS.forEach((c,ci)=>{h+=catH(c);for(let r=0;r<4;r++)h+=cellH(ci,r)})}
   else{h=CATS.map(catH).join("");for(let r=0;r<4;r++)for(let ci=0;ci<6;ci++)h+=cellH(ci,r)}
   $("board").innerHTML=h;
 }
-const catH=c=>`<div class="cat" style="background:${c.c}"><span class="ic">${IC[c.ic]}</span><span>${esc(c.n)}</span><small>${esc(c.ax)}</small></div>`;
 function renderAll(){
   if(S.phase==="game"){show("game");renderScore();renderBoard();if(Object.keys(S.done).length>=24)finish()}
   else if(S.phase==="end")finish();
   else show("setup");
 }
 function mult(){return qUsed<=1?1:qUsed===2?.75:.5}
-function renderToks(){[...$("toks").querySelectorAll(".tok")].forEach((e,i)=>e.classList.toggle("used",i>=3-qUsed));if(cur)renderAward()}
+function renderToks(){
+  const c=cur&&CATS[cur.ci];
+  if(c&&c.t==="clue"){[...$("qPrompt").querySelectorAll(".clue")].forEach((e,i)=>e.classList.toggle("off",i>=qUsed));$("clueBtn").classList.toggle("hide",qUsed>=3)}
+  else [...$("toks").querySelectorAll(".tok")].forEach((e,i)=>e.classList.toggle("used",i>=3-qUsed));
+  if(cur)renderAward();
+}
 function renderAward(){
   const c=CATS[cur.ci],v=VALS[cur.r];
-  const opts=c.t==="limit"?[[Math.round(v*mult()),"حلّوها"]]:[[v,"ممتاز"],[v/2,"مقبول"]];
-  $("award").innerHTML=[0,1].map(i=>`<div class="t ${i?"b":"a"}"><b>${esc(S.names[i])} <small>${S.turn===i?"· دورهم":"· سرقة"}</small></b>${opts.map(o=>`<button type="button" data-aw="${i},${o[0]}">${o[1]} +${o[0]}</button>`).join("")}</div>`).join("")+`<div class="t n"><b>محد عرف الجواب</b><button type="button" data-aw="-1,0">أقفل الخانة</button></div>`;
+  const opts=c.t==="judge"?[[v,"صح"]]:[[Math.round(v*mult()),"صح"]];
+  $("award").innerHTML=[0,1].map(i=>`<div class="t"><b>${esc(S.names[i])} <small>${S.turn===i?"· دورهم":"· سرقة"}</small></b>${opts.map(o=>`<button class="btn" type="button" data-aw="${i},${o[0]}">${o[1]} +${o[0]}</button>`).join("")}${c.t==="judge"?`<button class="ghost" type="button" data-aw="${i},${v/2}">نص +${v/2}</button>`:""}</div>`).join("")+`<div class="t"><b>محد عرف</b><button class="ghost" type="button" data-aw="-1,0">أقفلي المفتاح</button></div>`;
 }
 function openQ(k){
   const [ci,r]=k.split("-").map(Number),c=CATS[ci],q=c.qs[r];
-  cur={k,ci,r};qUsed=0;
+  cur={k,ci,r};qUsed=c.t==="clue"?1:0;
   $("q").style.setProperty("--cc",c.c);
-  $("qIc").innerHTML=IC[c.ic];$("qCat").textContent=c.n;$("qVal").textContent=VALS[r];$("qHow").textContent=c.how;
-  $("qPrompt").innerHTML=esc(q.p)+(q.f?`<div class="forb">${q.f.map(w=>`<span>${esc(w)}</span>`).join("")}</div>`:"");
-  $("qSecret").classList.toggle("hide",!q.s);$("qSecretTxt").textContent="● ● ● ● ●";
-  $("toks").classList.toggle("hide",c.t!=="limit");
+  $("qCat").textContent=c.n;$("qSub").textContent=c.sub;$("qVal").textContent=VALS[r];$("qHow").textContent=c.how;
+  let p="";
+  if(c.t==="clue")p=`منو أنا؟<div class="clues">${q.cl.map(x=>`<div class="clue">${FL[x]||IC[x]}</div>`).join("")}</div>`;
+  else if(q.n)p=`اسحبوا البطاقة رقم<div class="big">${q.n}</div>`;
+  else if(q.p)p=esc(q.p);
+  else p=ci===2?"وين بنطير؟ الدولة عند المقدّمة بالسر.":"شنو هالشي؟ الشي عند المقدّمة بالسر.";
+  $("qPrompt").innerHTML=p;
+  $("toks").classList.toggle("hide",c.t!=="limit");$("clueBtn").classList.toggle("hide",c.t!=="clue");
   $("qAns").classList.add("hide");$("revealBtn").classList.remove("hide");
-  $("qAnsTxt").textContent=q.a;$("qAx").textContent=c.ax;$("qIdea").textContent=c.msg;$("qKids").innerHTML=c.kids.map(k=>`<li>${esc(k)}</li>`).join("");
+  $("qAnsTxt").textContent=q.n?"تتأكد المقدّمة من البطاقة":q.a;$("qMsg").textContent=c.msg;
+  $("qArt").innerHTML=q.art?(FL[q.art]?flagArt(q.art):IC[q.art]):"";
   stopT();tMax=tLeft=c.time;drawT();$("tStart").textContent="ابدأ الوقت";
   renderToks();
   $("q").classList.remove("hide");$("q").scrollTop=0;
@@ -359,14 +351,11 @@ function finish(){
   const [a,b]=S.pts;
   $("winner").textContent=a===b?"تعادل!":"مبروك "+S.names[a>b?0:1];
   $("fin").innerHTML=[0,1].map(i=>`<div>${esc(S.names[i])}<b>${S.pts[i]}</b></div>`).join("");
-  const seen=new Set();$("axes").innerHTML=CATS.filter(c=>!seen.has(c.ax)&&seen.add(c.ax)).map(c=>`<div><i style="background:${c.c}"></i><span><b>${esc(c.ax)}</b>${esc(c.msg)}</span></div>`).join("");
-  confetti();
-}
-function confetti(){
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  const cols=CATS.map(c=>c.c).concat(["#ffc21a","#ff5a3c"]);
-  $("conf").innerHTML=Array.from({length:90},()=>`<i style="left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*1.5}s"></i>`).join("");
-  setTimeout(()=>{$("conf").innerHTML=""},7000);
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    const cols=["#d9ae6a","#f1d39a","#a87a45"].concat(CATS.map(c=>c.c));
+    $("conf").innerHTML=Array.from({length:80},()=>`<i style="left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*1.5}s"></i>`).join("");
+    setTimeout(()=>{$("conf").innerHTML=""},7000);
+  }
 }
 function drawT(){$("tm").textContent=tLeft;$("ring").classList.toggle("low",tLeft<=10);$("arc").style.strokeDashoffset=264*(1-tLeft/tMax)}
 function stopT(){clearInterval(tId);tId=null}
@@ -381,27 +370,24 @@ document.addEventListener("click",e=>{
   switch(t.id){
     case"startBtn":S.names=[$("nA").value.trim()||"الفريق الأول",$("nB").value.trim()||"الفريق الثاني"];S.phase="game";save();renderAll();break;
     case"newBtn":case"againBtn":
-      if(t.dataset.sure!=="1"&&S.phase==="game"&&Object.keys(S.done).length){t.dataset.sure="1";t.textContent="متأكد؟ اضغط مرة ثانية";setTimeout(()=>{t.dataset.sure="";t.textContent="لعبة جديدة"},3000);break}
+      if(t.dataset.sure!=="1"&&S.phase==="game"&&Object.keys(S.done).length){t.dataset.sure="1";t.textContent="متأكدة؟ اضغطي مرة ثانية";setTimeout(()=>{t.dataset.sure="";t.textContent="لعبة جديدة"},3000);break}
       t.dataset.sure="";t.textContent="لعبة جديدة";
       S={phase:"setup",names:S.names,pts:[0,0],done:{},turn:0,hist:[]};save();$("nA").value=S.names[0];$("nB").value=S.names[1];renderAll();break;
     case"undoBtn":undo();break;
     case"backBtn":closeQ();break;
-    case"revealBtn":$("qAns").classList.remove("hide");t.classList.add("hide");stopT();tone(523,.4);break;
+    case"revealBtn":$("qAns").classList.remove("hide");t.classList.add("hide");stopT();tone(523,.4);
+      if(CATS[cur.ci].t==="clue"){[...$("qPrompt").querySelectorAll(".clue")].forEach(e=>e.classList.remove("off"));$("clueBtn").classList.add("hide")}break;
     case"qAdd":if(qUsed<3){qUsed++;renderToks();tone(440,.15)}break;
-    case"qSub":if(qUsed>0){qUsed--;renderToks()}break;
+    case"clueBtn":if(qUsed<3){qUsed++;renderToks();tone(440,.15)}break;
+    case"qSub2":if(qUsed>0){qUsed--;renderToks()}break;
     case"tReset":stopT();tLeft=tMax;drawT();$("tStart").textContent="ابدأ الوقت";break;
     case"tStart":
       try{actx=actx||new AudioContext()}catch(e){}
-      if(tId){stopT();t.textContent="كمّل";break}
-      t.textContent="وقّف";
+      if(tId){stopT();t.textContent="كمّلي";break}
+      t.textContent="وقّفي";
       tId=setInterval(()=>{tLeft--;drawT();if(tLeft<=5&&tLeft>0)tone(880,.08,.12);if(tLeft<=0){stopT();tone(330,.9,.3);$("tStart").textContent="ابدأ الوقت"}},1000);break;
   }
 });
-const sec=$("qSecret");
-const peek=v=>{if(!cur)return;$("qSecretTxt").textContent=v?CATS[cur.ci].qs[cur.r].s:"● ● ● ● ●"};
-sec.addEventListener("pointerdown",()=>peek(1));
-for(const ev of["pointerup","pointerleave","pointercancel"])sec.addEventListener(ev,()=>peek(0));
-sec.addEventListener("contextmenu",e=>e.preventDefault());
 const mq=matchMedia("(max-width:700px)");mq.addEventListener("change",()=>{if(S.phase==="game")renderBoard()});
 
 window.claude?.hot?.snapshot?.(()=>S);
